@@ -154,7 +154,7 @@ io.on('connection', (socket) => {
   socket.on('room:rejoin', (payload, ack) => {
     try {
       const pid = payload?.pid;
-      const result = rejoinRoom({ code: payload?.code, pid, socketId: socket.id });
+      const result = rejoinRoom({ code: payload?.code, pid, socketId: socket.id, name: payload?.name, avatar: payload?.avatar });
       if (result.error) return fail(ack, result.error);
       seat(result.room, pid);
       reply(ack, { ok: true, code: result.room.code, state: serialize(result.room, pid) });

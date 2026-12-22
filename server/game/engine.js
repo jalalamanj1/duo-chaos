@@ -135,13 +135,15 @@ export function joinRoom({ code, pid, name, avatar, socketId }) {
   return { room };
 }
 
-export function rejoinRoom({ code, pid, socketId }) {
+export function rejoinRoom({ code, pid, socketId, name, avatar }) {
   const p = normPid(pid);
   if (!p) return { error: 'معرّف اللاعب غير صالح.' };
   const room = rooms.get(normCode(code));
   if (!room) return { error: 'That room has expired.' };
   const player = room.players.find((pl) => pl.pid === p);
   if (!player) return { error: 'You are not seated in that room.' };
+  if (typeof name === 'string' && name.trim()) player.name = name.trim().slice(0, 16);
+  if (typeof avatar === 'string' && avatar.trim()) player.avatar = avatar.trim().slice(0, 64);
   player.connected = true;
   player.socketId = socketId || null;
   commit(room);

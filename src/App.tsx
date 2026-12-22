@@ -95,6 +95,8 @@ export default function App() {
   const sessionRef = useRef<{ code: string } | null>(readRoomFromUrl() ? null : loadSession());
   const stateRef = useRef<RoomState | null>(null);
   stateRef.current = state;
+  const profileRef = useRef(profile);
+  profileRef.current = profile;
 
   const applyState = useCallback((next: RoomState) => {
     syncClock(next.serverNow);
@@ -110,7 +112,8 @@ export default function App() {
       setConnected(true);
       const sess = sessionRef.current;
       if (!sess) return;
-      const res = await emitAck<{ code: string; state: RoomState }>('room:rejoin', { code: sess.code, pid });
+      const p = profileRef.current;
+      const res = await emitAck<{ code: string; state: RoomState }>('room:rejoin', { code: sess.code, pid, name: p.name, avatar: p.avatar });
       if (res.ok) {
         applyState(res.state);
       } else {
