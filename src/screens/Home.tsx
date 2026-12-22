@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AVATARS } from '../lib/modes';
+import { AVATARS, avatarUrl } from '../lib/modes';
 import { cn } from '../lib/utils';
 import type { Profile } from '../types';
 import { Backdrop, Btn, Card, ErrorNote, SectionLabel } from '../components/ui';
@@ -98,13 +98,13 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
               placeholder="اسمك المستعار"
               maxLength={16}
               autoComplete="nickname"
-              className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-base text-stone-800 outline-none placeholder:text-stone-400 focus:border-[rgba(215,179,106,0.7)]"
+              className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-base text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#d69a3a]/60"
             />
             <div className="mt-4 flex items-center justify-between">
               <SectionLabel>اختر الأفاتار</SectionLabel>
               <span className="text-xs text-stone-800/35">اضغط للاختيار</span>
             </div>
-            <div className="mt-2 grid grid-cols-8 gap-2">
+                        <div className="mt-2 grid grid-cols-4 gap-2.5">
               {AVATARS.map((a) => {
                 const selected = a === avatar;
                 return (
@@ -113,13 +113,15 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
                     type="button"
                     onClick={() => updateAvatar(a)}
                     className={cn(
-                      'flex aspect-square items-center justify-center rounded-xl text-xl transition-all duration-150 active:scale-95',
-                      selected ? 'bg-black/[0.06] ring-2 ring-[#d7b36a] ring-offset-2 ring-offset-[#12142a] scale-105' : 'bg-white/75 hover:bg-white/92',
+                      'relative aspect-square overflow-hidden rounded-2xl border transition-all duration-150 active:scale-95',
+                      selected
+                        ? 'border-[#d69a3a] ring-2 ring-[#d69a3a]/70 ring-offset-2 ring-offset-white shadow-[0_6px_18px_rgba(214,154,58,0.22)] scale-[1.02]'
+                        : 'border-black/[0.08] bg-[#f7f4ef] hover:border-black/[0.16] hover:bg-white',
                     )}
-                    aria-label={`اختر الأفاتار ${a}`}
+                    aria-label={`اختر شخصية ${a}`}
                     aria-pressed={selected}
                   >
-                    {a}
+                    <img src={avatarUrl(a)} alt="" className="h-full w-full object-cover" loading="lazy" />
                   </button>
                 );
               })}
@@ -169,7 +171,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
                     autoCapitalize="characters"
                     autoCorrect="off"
                     spellCheck={false}
-                    className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[rgba(215,179,106,0.7)]"
+                    className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#d69a3a]/60"
                   />
                 </div>
                 <Btn variant="primary" size="md" className="w-full" onClick={handleJoin} loading={busy === 'join'} disabled={busy !== null || code.trim().length !== 4}>

@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import { avatarUrl, isEmojiAvatar } from '../lib/modes';
 import { cn, progressOf, useRemaining } from '../lib/utils';
 
 interface BackdropProps {
@@ -42,7 +43,7 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(function Btn(
     secondary: 'border border-black/[0.10] bg-white/80 text-stone-800 hover:bg-white/92',
     soft: 'border border-black/[0.08] bg-white/75 text-stone-800/90 hover:bg-white/90',
     ghost: 'bg-transparent text-stone-800/60 hover:bg-white/80 hover:text-stone-800',
-    danger: 'border border-red-400/25 bg-red-400/10 text-red-100 hover:bg-red-400/15',
+    danger: 'border border-red-400/25 bg-red-50 text-red-700 hover:bg-red-100',
   };
   const sizes: Record<string, string> = {
     sm: 'min-h-10 px-4 text-sm',
@@ -73,16 +74,22 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(function Btn(
 
 export function Avatar({ emoji, size = 'md', className, dim }: { emoji: string; size?: 'sm' | 'md' | 'lg' | 'xs'; className?: string; dim?: boolean }) {
   const sizes = { xs: 'h-7 w-7 text-sm', sm: 'h-9 w-9 text-lg', md: 'h-11 w-11 text-xl', lg: 'h-14 w-14 text-2xl' };
+  const imgSizes = { xs: 'h-7 w-7', sm: 'h-9 w-9', md: 'h-11 w-11', lg: 'h-14 w-14' };
+  const isImg = !isEmojiAvatar(emoji);
   return (
     <div
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-2xl border border-black/[0.08] bg-white/90',
-        sizes[size],
+        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-black/[0.08] bg-[#f3efe8]',
+        imgSizes[size],
         dim && 'opacity-35 grayscale',
         className,
       )}
     >
-      <span className="leading-none">{emoji}</span>
+      {isImg ? (
+        <img src={avatarUrl(emoji)} alt="" className="h-full w-full object-cover" loading="lazy" />
+      ) : (
+        <span className={cn('leading-none', sizes[size].split(' ').slice(2).join(' '))}>{emoji}</span>
+      )}
     </div>
   );
 }
@@ -91,8 +98,8 @@ export function Chip({ children, tone = 'default', className }: { children: Reac
   const tones = {
     default: 'border-black/[0.08] bg-white/80 text-stone-800/75',
     accent: 'border-transparent text-[#14161c]',
-    good: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200',
-    warn: 'border-amber-400/25 bg-amber-400/10 text-amber-100',
+    good: 'border-emerald-500/20 bg-emerald-50 text-emerald-700',
+    warn: 'border-amber-500/25 bg-amber-50 text-amber-800',
   };
   const style: CSSProperties | undefined =
     tone === 'accent' ? { background: 'linear-gradient(135deg, var(--accent-1, #d7b36a), var(--accent-2, #f0d79a))' } : undefined;
@@ -201,7 +208,7 @@ export function PlayerPill({
         <Avatar emoji={avatar} size="md" dim={connected === false} />
         {connected !== undefined && (
           <span
-            className={cn('absolute -bottom-0.5 -left-0.5 h-3 w-3 rounded-full border-2 border-[#121326]', connected ? 'bg-emerald-400' : 'bg-amber-400')}
+            className={cn('absolute -bottom-0.5 -left-0.5 h-3 w-3 rounded-full border-2 border-white', connected ? 'bg-emerald-400' : 'bg-amber-400')}
             title={connected ? 'متصل' : 'غير متصل'}
           />
         )}
@@ -262,7 +269,7 @@ export function OptionCard({
         <span
           className={cn(
             'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold',
-            state === 'selected' ? 'bg-black/[0.06] text-white' : 'bg-white/90 text-stone-800/55',
+            state === 'selected' ? 'bg-[#d69a3a] text-white' : 'bg-white/90 text-stone-800/55',
           )}
         >
           {letter}
@@ -304,7 +311,7 @@ export function ResultBanner({
 
 export function ErrorNote({ children, className }: { children: ReactNode; className?: string }) {
   if (!children) return null;
-  return <div className={cn('rounded-xl border border-red-400/25 bg-red-400/10 px-3 py-2 text-sm font-medium text-red-100', className)}>{children}</div>;
+  return <div className={cn('rounded-xl border border-red-400/25 bg-red-400/10 px-3 py-2 text-sm font-medium text-red-700', className)}>{children}</div>;
 }
 
 export function Divider({ className }: { className?: string }) {
