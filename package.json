@@ -1,0 +1,35 @@
+{
+  "name": "duo-chaos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DUO CHAOS — a live two-player online party game for two friends.",
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c magenta,cyan \"node --watch server/index.js\" \"vite --host\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.js",
+    "test": "node server/test/simulate.mjs",
+    "simulate": "node server/test/simulate.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  }
+}
