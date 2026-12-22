@@ -100,7 +100,7 @@ export const AVATARS = [
 ];
 
 export function avatarUrl(seed: string): string {
-  return `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(seed)}&backgroundColor=f6e7c8,dff1ea,e8ecfb,f7e2df,f2ead7,e7f2e8,f0e8f8,eaf1fb`;
+  return `/avatars/${encodeURIComponent(seed)}.webp`;
 }
 
 export function isEmojiAvatar(value: string): boolean {
