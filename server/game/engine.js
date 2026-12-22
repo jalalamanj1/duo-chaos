@@ -4,7 +4,10 @@
 import { MODES, MODE_IDS } from './modes/index.js';
 import { sanitizeName, shuffle } from './helpers.js';
 
-export const AVATARS = ['🦊', '🐸', '🐙', '🦄', '🐼', '👽', '🤖', '🐯', '🦖', '🐧', '👻', '🎃', '🐲', '🦉', '🍕', '😎'];
+export const AVATARS = [
+  'Felix', 'Luna', 'Omar', 'Mimi', 'Zaki', 'Nora', 'Rami', 'Hana',
+  'Sami', 'Layla', 'Yara', 'Fadi', 'Jude', 'Kareem', 'Dana', 'Reem',
+];
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH = 4;
 const ROOM_TTL_MS = 1000 * 60 * 60 * 3; // idle rooms are dropped after 3h
@@ -45,7 +48,13 @@ function normPid(pid) {
 }
 
 function normAvatar(avatar) {
-  return AVATARS.includes(avatar) ? avatar : AVATARS[0];
+  if (typeof avatar === 'string') {
+    const a = avatar.trim();
+    if (AVATARS.includes(a)) return a;
+    // accept any safe seed/id (new client sends adventurer seeds)
+    if (/^[A-Za-z0-9_-]{1,32}$/.test(a)) return a;
+  }
+  return AVATARS[0];
 }
 
 function normCode(code) {
