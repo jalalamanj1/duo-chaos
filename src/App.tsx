@@ -161,7 +161,8 @@ export default function App() {
 
   const handleCreate = useCallback(
     async (name: string, avatar: string): Promise<string | null> => {
-      const res = await emitAck<{ code: string; state: RoomState }>('room:create', { pid, name, avatar });
+      const safeAvatar = /^[A-Za-z0-9_-]+$/.test(avatar) ? avatar : 'Felix';
+      const res = await emitAck<{ code: string; state: RoomState }>('room:create', { pid, name, avatar: safeAvatar });
       if (!res.ok) return res.error;
       sessionRef.current = { code: res.code };
       setNotice(null);
@@ -173,7 +174,8 @@ export default function App() {
 
   const handleJoin = useCallback(
     async (code: string, name: string, avatar: string): Promise<string | null> => {
-      const res = await emitAck<{ code: string; state: RoomState }>('room:join', { code, pid, name, avatar });
+      const safeAvatar = /^[A-Za-z0-9_-]+$/.test(avatar) ? avatar : 'Felix';
+      const res = await emitAck<{ code: string; state: RoomState }>('room:join', { code, pid, name, avatar: safeAvatar });
       if (!res.ok) return res.error;
       sessionRef.current = { code: res.code };
       setNotice(null);
