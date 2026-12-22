@@ -44,7 +44,9 @@ export default {
   action(room, round, pid, action, ctx) {
     const d = round.data;
     if (round.step === 'choose' && action.type === 'choose') {
-      const count = d.items[d.idx].options.length;
+      const item = d.items[d.idx];
+      if (!item) return false;
+      const count = item.options.length;
       if (!room.players.some((p) => p.pid === pid)) return false;
       if (d.sub[pid] !== undefined) return false;
       if (!Number.isInteger(action.pick) || action.pick < 0 || action.pick >= count) return false;
@@ -58,7 +60,13 @@ export default {
   timeout(room, round, ctx) {
     const d = round.data;
     if (round.step === 'choose') {
-      const count = d.items[d.idx].options.length;
+      const item = d.items[d.idx];
+      if (!item) {
+        const agreed = (d.results || []).filter(Boolean).length;
+        ctx.summary(room, round, agreed === 0 ? 'ولا موقف واحد اتفقتوا فيه.' : `اتفقتوا في ${agreed} من ${d.items.length} مواقف.`);
+        return;
+      }
+      const count = item.options.length;
       for (const p of room.players) {
         if (d.sub[p.pid] === undefined) d.sub[p.pid] = pickIndex(count);
       }
