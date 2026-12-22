@@ -15,7 +15,7 @@ function TwistBanner({ twist }: { twist: string }) {
       <span className="text-lg leading-none">🌀</span>
       <div>
         <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.18em] text-rose-200/75">منعطف إجباري</p>
-        <p className="mt-0.5 font-display text-[0.95rem] font-bold leading-snug text-cream">{twist}</p>
+        <p className="mt-0.5 font-display text-[0.95rem] font-bold leading-snug text-stone-800">{twist}</p>
       </div>
     </div>
   );
@@ -29,23 +29,23 @@ function StoryLine({ line, author, isMine, highlight, selected, badge, onClick }
       onClick={onClick}
       className={cn(
         'block w-full rounded-2xl border p-3 text-right transition-all duration-200',
-        highlight ? 'border-amber-300/50 bg-amber-300/[0.08]' : selected ? 'border-white/35 bg-white/[0.1]' : 'border-white/10 bg-white/[0.04]',
-        onClick && 'cursor-pointer touch-manipulation hover:bg-white/[0.08] active:scale-[0.99]',
+        highlight ? 'border-amber-300/50 bg-amber-300/[0.08]' : selected ? 'border-black/[0.20] bg-white/95' : 'border-black/[0.08] bg-white/75',
+        onClick && 'cursor-pointer touch-manipulation hover:bg-white/90 active:scale-[0.99]',
       )}
     >
       {(line.twist || line.word) && (
         <div className="mb-2 flex flex-wrap gap-1.5">
           {line.twist && <span className="rounded-full border border-rose-400/20 bg-rose-500/10 px-2.5 py-1 text-[0.68rem] font-semibold text-rose-100">🌀 {line.twist}</span>}
-          {line.word && <span className="rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[0.68rem] font-semibold text-cream/75">كلمة إلزامية: “{line.word}”</span>}
+          {line.word && <span className="rounded-full border border-black/[0.08] bg-white/85 px-2.5 py-1 text-[0.68rem] font-semibold text-stone-800/75">كلمة إلزامية: “{line.word}”</span>}
         </div>
       )}
-      <p className={cn('break-words text-[0.97rem] leading-relaxed', line.auto ? 'italic text-cream/50' : 'text-cream/92')}>{line.text}</p>
+      <p className={cn('break-words text-[0.97rem] leading-relaxed', line.auto ? 'italic text-stone-800/50' : 'text-stone-800/92')}>{line.text}</p>
       <div className="mt-2 flex items-center gap-1.5">
         <Avatar emoji={author.avatar} size="xs" />
-        <span className="text-[0.72rem] font-semibold text-cream/55">{author.name}</span>
-        {line.auto && <span className="text-[0.66rem] text-cream/35">· إضافة تلقائية</span>}
-        {isMine && <span className="text-[0.6rem] font-bold text-cream/35">أنت</span>}
-        {badge && <span className="me-auto text-[0.7rem] font-bold text-cream/85">{badge}</span>}
+        <span className="text-[0.72rem] font-semibold text-stone-800/55">{author.name}</span>
+        {line.auto && <span className="text-[0.66rem] text-stone-800/35">· إضافة تلقائية</span>}
+        {isMine && <span className="text-[0.6rem] font-bold text-stone-800/35">أنت</span>}
+        {badge && <span className="me-auto text-[0.7rem] font-bold text-stone-800/85">{badge}</span>}
       </div>
     </Comp>
   );
@@ -63,26 +63,26 @@ export function StoryGoneWrong({ state, round, view, me, them, act }: ModeProps)
     return (
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-cream/40">السطر {view.turnIndex + 1} من {view.totalTurns}</span>
-          <span className="text-[0.68rem] font-semibold text-cream/45">{myTurn ? '✍️ دورك' : `دور ${them.name}`}</span>
+          <span className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-stone-800/40">السطر {view.turnIndex + 1} من {view.totalTurns}</span>
+          <span className="text-[0.68rem] font-semibold text-stone-800/45">{myTurn ? '✍️ دورك' : `دور ${them.name}`}</span>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
-          <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-cream/35">البداية</p>
-          <p className="mt-1 text-[0.92rem] italic leading-snug text-cream/70">{view.starter}</p>
+        <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-3">
+          <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-stone-800/35">البداية</p>
+          <p className="mt-1 text-[0.92rem] italic leading-snug text-stone-800/70">{view.starter}</p>
         </div>
         {lines.length > 0 && <div className="space-y-2">{lines.map((line, i) => <div key={i} className={i === lines.length - 1 ? 'animate-rise' : ''}><StoryLine line={line} author={byPid(state, line.pid)} isMine={line.pid === me.pid} /></div>)}</div>}
-        <div className={cn('rounded-3xl border p-4', myTurn ? 'border-white/20 bg-white/[0.06]' : 'border-dashed border-white/15 bg-white/[0.02]')}>
+        <div className={cn('rounded-3xl border p-4', myTurn ? 'border-black/[0.14] bg-white/85' : 'border-dashed border-black/[0.10] bg-white/60')}>
           <p className="font-display text-lg font-extrabold">{myTurn ? `سطرُك يا ${me.name}` : `${them.name} يكتب الآن...`}</p>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-            <span className="text-[0.66rem] font-bold uppercase tracking-wider text-cream/45">{myTurn ? 'يجب أن تتضمن كلمة' : 'الكلمة الإلزامية'}</span>
+            <span className="text-[0.66rem] font-bold uppercase tracking-wider text-stone-800/45">{myTurn ? 'يجب أن تتضمن كلمة' : 'الكلمة الإلزامية'}</span>
             <span className="rounded-xl px-3 py-1 font-display text-xl font-extrabold text-white shadow-lg" style={{ backgroundImage: 'linear-gradient(135deg, var(--accent-1, #f59e8b), var(--accent-2, #f3c969))' }}>{word}</span>
           </div>
           {twist && <TwistBanner twist={twist} />}
           {myTurn ? (
             <>
-              <textarea value={draft} onChange={(e) => setDraft(e.target.value.slice(0, MAX_LEN))} rows={3} placeholder="اكتب السطر التالي من القصة..." className="mt-3 w-full resize-none rounded-2xl border border-white/10 bg-black/25 px-3.5 py-3 text-[0.97rem] leading-relaxed text-cream placeholder:text-cream/30 focus:border-white/30 focus:outline-none" />
+              <textarea value={draft} onChange={(e) => setDraft(e.target.value.slice(0, MAX_LEN))} rows={3} placeholder="اكتب السطر التالي من القصة..." className="mt-3 w-full resize-none rounded-2xl border border-black/[0.08] bg-black/[0.04] px-3.5 py-3 text-[0.97rem] leading-relaxed text-stone-800 placeholder:text-stone-400 focus:border-black/[0.18] focus:outline-none" />
               <Btn variant="primary" size="lg" className="mt-3 w-full" disabled={!draft.trim()} onClick={() => act({ type: 'line', text: draft.trim() })}>أضف السطر ✍️</Btn>
-              <p className="mt-2 text-center text-[0.7rem] text-cream/40">اجعلها قصيرة وفوضوية. كلاكما يراها مباشرة.</p>
+              <p className="mt-2 text-center text-[0.7rem] text-stone-800/40">اجعلها قصيرة وفوضوية. كلاكما يراها مباشرة.</p>
             </>
           ) : (
             <WaitingDots className="mt-3" text="الحبر يجف..." />
@@ -98,10 +98,10 @@ export function StoryGoneWrong({ state, round, view, me, them, act }: ModeProps)
     return (
       <div className="space-y-3">
         <div className="text-center">
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-cream/40">التحفة النهائية</p>
+          <p className="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-stone-800/40">التحفة النهائية</p>
           <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight">“{view.title}”</h2>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3"><p className="text-[0.92rem] italic leading-snug text-cream/70">{view.starter}</p></div>
+        <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-3"><p className="text-[0.92rem] italic leading-snug text-stone-800/70">{view.starter}</p></div>
         <div className="space-y-2">
           {lines.map((line, i) => {
             const mine = line.pid === me.pid;
@@ -109,7 +109,7 @@ export function StoryGoneWrong({ state, round, view, me, them, act }: ModeProps)
           })}
         </div>
         {myVote === null ? (
-          <p className="text-center text-xs leading-relaxed text-cream/45">اضغط على السطر الذي أفسد القصة بأجمل طريقة. لا يمكنك التصويت لنفسك.</p>
+          <p className="text-center text-xs leading-relaxed text-stone-800/45">اضغط على السطر الذي أفسد القصة بأجمل طريقة. لا يمكنك التصويت لنفسك.</p>
         ) : (
           <div className="animate-pop rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-center text-sm font-semibold text-emerald-200">
             تم تسجيل صوتك ✓ {theyVoted ? 'جاري الحسم...' : `بانتظار تصويت ${them.name}...`}
@@ -126,7 +126,7 @@ export function StoryGoneWrong({ state, round, view, me, them, act }: ModeProps)
   return (
     <div className="space-y-3">
       <div className="text-center">
-        <p className="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-cream/40">التحفة النهائية</p>
+        <p className="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-stone-800/40">التحفة النهائية</p>
         <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight">“{view.title}”</h2>
       </div>
       {best.length ? (
@@ -139,7 +139,7 @@ export function StoryGoneWrong({ state, round, view, me, them, act }: ModeProps)
       ) : (
         <ResultBanner tone="neutral" emoji="📖" title="لا أصوات — القصة انتصرت" subtitle="لا مكافأة هذه المرة. الحبكة وحدها كسبت." />
       )}
-      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3"><p className="text-[0.92rem] italic leading-snug text-cream/70">{view.starter}</p></div>
+      <div className="rounded-2xl border border-black/[0.08] bg-white/75 p-3"><p className="text-[0.92rem] italic leading-snug text-stone-800/70">{view.starter}</p></div>
       <div className="space-y-2">
         {lines.map((line, i) => (
           <StoryLine key={i} line={line} author={byPid(state, line.pid)} isMine={line.pid === me.pid} highlight={best.includes(i)} badge={best.includes(i) ? `🏆 ${counts[i] || 0}` : counts[i] > 0 ? `${counts[i]}` : undefined} />

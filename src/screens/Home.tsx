@@ -72,27 +72,25 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
   }
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-ink text-cream">
+    <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
       <Backdrop colors={['#d7b36a', '#8fd3b6']} />
-      <div className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-safe pb-safe">
+      <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pt-safe pb-safe">
         {!connected && (
-          <div className="animate-slide-in fixed inset-x-0 top-0 z-50 bg-amber-300 px-4 py-2 text-center text-xs font-bold text-amber-950">
+          <div className="animate-slide-in fixed inset-x-0 top-0 z-50 bg-amber-200 px-4 py-2 text-center text-xs font-bold text-amber-950">
             جارٍ الاتصال بالخادم...
           </div>
         )}
 
-        <header className="pt-12 text-center">
-          <p className="mb-3 text-[0.72rem] font-semibold tracking-[0.28em] text-cream/35" dir="ltr">DUO PARTY GAME</p>
-          <h1 className="font-display text-[4.2rem] font-extrabold leading-[0.86] tracking-tight">
-            <span className="block text-cream/95">ديو</span>
-            <span className="block bg-gradient-to-l from-[#d7b36a] via-[#f0d79a] to-[#8fd3b6] bg-clip-text pb-2 text-transparent">كايوس</span>
+        <header className="pt-14 pb-2 text-center">
+          <h1 className="font-display text-[4.6rem] font-extrabold leading-[0.88] tracking-tight">
+            <span className="block text-stone-800">ديو</span>
+            <span className="block bg-gradient-to-l from-[#d69a3a] via-[#e9c46a] to-[#7aa7e8] bg-clip-text pb-3 text-transparent">كايوس</span>
           </h1>
-          <div className="mx-auto mt-4 h-px w-16 bg-gradient-to-l from-transparent via-white/25 to-transparent" />
-          <p className="mt-4 text-[0.98rem] font-medium text-cream/55">صديقان. هاتفان. فوضى واحدة.</p>
+          <p className="mt-2 text-[1rem] font-medium text-stone-500">هاتفان. فوضى واحدة.</p>
         </header>
 
-        <main className="mt-8 space-y-4">
-          <section className="rounded-3xl border border-white/10 bg-white/[0.055] p-4 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.16)]">
+        <main className="mt-8 space-y-4 pb-6">
+          <section className="rounded-3xl border border-black/[0.08] bg-white/85 p-4 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.16)]">
             <SectionLabel>اختر هويتك</SectionLabel>
             <input
               value={name}
@@ -100,11 +98,11 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
               placeholder="اسمك المستعار"
               maxLength={16}
               autoComplete="nickname"
-              className="mt-2 w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5 text-base text-cream outline-none placeholder:text-cream/25 focus:border-[rgba(215,179,106,0.7)]"
+              className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-base text-stone-800 outline-none placeholder:text-stone-400 focus:border-[rgba(215,179,106,0.7)]"
             />
             <div className="mt-4 flex items-center justify-between">
               <SectionLabel>اختر الأفاتار</SectionLabel>
-              <span className="text-xs text-cream/35">اضغط للاختيار</span>
+              <span className="text-xs text-stone-800/35">اضغط للاختيار</span>
             </div>
             <div className="mt-2 grid grid-cols-8 gap-2">
               {AVATARS.map((a) => {
@@ -116,7 +114,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
                     onClick={() => updateAvatar(a)}
                     className={cn(
                       'flex aspect-square items-center justify-center rounded-xl text-xl transition-all duration-150 active:scale-95',
-                      selected ? 'bg-white/15 ring-2 ring-[#d7b36a] ring-offset-2 ring-offset-[#12142a] scale-105' : 'bg-white/[0.04] hover:bg-white/[0.09]',
+                      selected ? 'bg-black/[0.06] ring-2 ring-[#d7b36a] ring-offset-2 ring-offset-[#12142a] scale-105' : 'bg-white/75 hover:bg-white/92',
                     )}
                     aria-label={`اختر الأفاتار ${a}`}
                     aria-pressed={selected}
@@ -134,14 +132,14 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-display text-lg font-extrabold">لديك دعوة للانضمام</p>
-                    <p className="mt-0.5 text-sm text-cream/60">صديقك جهّز لك مقعداً في الغرفة.</p>
+                    <p className="mt-0.5 text-sm text-stone-800/60">صديقك جهّز لك مقعداً في الغرفة.</p>
                   </div>
-                  <span className="rounded-xl bg-white/10 px-3 py-1.5 font-display text-lg font-extrabold tracking-[0.2em]" dir="ltr">{inviteCode}</span>
+                  <span className="rounded-xl bg-black/[0.04] px-3 py-1.5 font-display text-lg font-extrabold tracking-[0.2em]" dir="ltr">{inviteCode}</span>
                 </div>
                 <Btn variant="primary" size="lg" className="w-full" onClick={handleJoin} loading={busy === 'join'} disabled={busy !== null}>
                   {busy === 'join' ? 'جارٍ الانضمام...' : `انضم إلى الغرفة ${code || ''}`}
                 </Btn>
-                <button type="button" className="w-full text-center text-xs font-semibold text-cream/45 underline decoration-white/15 underline-offset-4" onClick={() => { onDismissInvite(); setCode(''); setError(null); }}>
+                <button type="button" className="w-full text-center text-xs font-semibold text-stone-800/45 underline decoration-stone-300 underline-offset-4" onClick={() => { onDismissInvite(); setCode(''); setError(null); }}>
                   ابدأ غرفة خاصة بي بدلاً من ذلك
                 </button>
               </Card>
@@ -171,7 +169,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
                     autoCapitalize="characters"
                     autoCorrect="off"
                     spellCheck={false}
-                    className="mt-2 w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-cream outline-none placeholder:text-cream/20 focus:border-[rgba(215,179,106,0.7)]"
+                    className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[rgba(215,179,106,0.7)]"
                   />
                 </div>
                 <Btn variant="primary" size="md" className="w-full" onClick={handleJoin} loading={busy === 'join'} disabled={busy !== null || code.trim().length !== 4}>
@@ -181,13 +179,13 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
             )}
 
             <ErrorNote>{error}</ErrorNote>
-            {!connected && <p className="text-center text-xs text-cream/40">نحاول الاتصال بالخادم… إذا استمر الأمر تأكد أن الخادم يعمل.</p>}
+            {!connected && <p className="text-center text-xs text-stone-800/40">نحاول الاتصال بالخادم… إذا استمر الأمر تأكد أن الخادم يعمل.</p>}
           </section>
 
 
         </main>
 
-        <footer className="mt-auto pt-8 pb-2 text-center text-[0.7rem] text-cream/25">صُممت للجلسات القصيرة والضحك السريع.</footer>
+        <footer className="mt-auto pt-8 pb-2 text-center text-[0.7rem] text-stone-800/25">صُممت للجلسات القصيرة والضحك السريع.</footer>
       </div>
     </div>
   );

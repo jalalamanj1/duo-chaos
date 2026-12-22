@@ -97,7 +97,7 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
   }
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-ink text-cream">
+    <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
       <Backdrop colors={['#7c6cff', '#f3c969']} />
 
       <div aria-hidden className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
@@ -118,13 +118,13 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
         )}
 
         <div className="flex items-center justify-between py-4">
-          <button type="button" onClick={leave} className="rounded-xl px-2 py-1 text-sm font-semibold text-cream/55 transition hover:text-cream">خروج</button>
+          <button type="button" onClick={leave} className="rounded-xl px-2 py-1 text-sm font-semibold text-stone-800/55 transition hover:text-stone-800">خروج</button>
           <Chip tone="accent">{state.history.length} جولات</Chip>
         </div>
 
         <header className="text-center">
           <div className="animate-breathe text-5xl leading-none">🏆</div>
-          <p className="mt-3 text-[0.66rem] font-bold uppercase tracking-[0.18em] text-cream/45">النتيجة النهائية</p>
+          <p className="mt-3 text-[0.66rem] font-bold uppercase tracking-[0.18em] text-stone-800/45">النتيجة النهائية</p>
           <h1 className="mt-2 font-display text-[2.4rem] font-extrabold leading-[1.05] text-balance">
             {tie ? (
               <>تعادل <span className="bg-gradient-to-l from-[#7c6cff] to-[#f3c969] bg-clip-text text-transparent">مذهل!</span></>
@@ -132,7 +132,7 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
               <><span className="bg-gradient-to-l from-[#f3c969] via-[#c4b5fd] to-[#7c6cff] bg-clip-text text-transparent">{sorted[0].name}</span> يفوز باللقب</>
             )}
           </h1>
-          <p className="mx-auto mt-2 max-w-[19rem] text-sm leading-snug text-cream/60">{roast}</p>
+          <p className="mx-auto mt-2 max-w-[19rem] text-sm leading-snug text-stone-800/60">{roast}</p>
         </header>
 
         <section className="mt-6 space-y-3">
@@ -140,7 +140,7 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
             const champion = tie || state.winnerPids.includes(p.pid);
             const title = champion && !tie ? '👑 بطل الفوضى' : tie ? '🤝 بطلان بالفوضى' : funnyTitleFor(p, i);
             return (
-              <div key={p.pid} className={cn('animate-rise relative overflow-hidden rounded-3xl border p-4', champion ? 'border-amber-300/35 bg-gradient-to-br from-amber-300/[0.1] via-white/[0.05] to-transparent' : 'border-white/10 bg-white/[0.04]')} style={{ animationDelay: `${i * 120}ms` }}>
+              <div key={p.pid} className={cn('animate-rise relative overflow-hidden rounded-3xl border p-4', champion ? 'border-amber-300/35 bg-gradient-to-br from-amber-300/[0.1] via-white/[0.05] to-transparent' : 'border-black/[0.08] bg-white/75')} style={{ animationDelay: `${i * 120}ms` }}>
                 <div className="flex items-center gap-3.5">
                   <div className="relative">
                     <Avatar emoji={p.avatar} size="lg" />
@@ -149,14 +149,14 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-display text-xl font-extrabold leading-tight">
                       {p.name}
-                      {p.pid === state.you && <span className="me-1.5 text-[0.62rem] font-bold text-cream/40">أنت</span>}
+                      {p.pid === state.you && <span className="me-1.5 text-[0.62rem] font-bold text-stone-800/40">أنت</span>}
                     </p>
-                    <p className="mt-0.5 text-[0.8rem] font-semibold text-cream/55">{title}</p>
-                    <p className="mt-1 text-[0.7rem] text-cream/40">🏆 {roundsWon(p.pid)} جولات فاز بها</p>
+                    <p className="mt-0.5 text-[0.8rem] font-semibold text-stone-800/55">{title}</p>
+                    <p className="mt-1 text-[0.7rem] text-stone-800/40">🏆 {roundsWon(p.pid)} جولات فاز بها</p>
                   </div>
                   <div className="shrink-0 text-left">
-                    <p className={cn('font-display text-[2.6rem] font-extrabold leading-none tabular-nums', champion ? 'text-amber-200' : 'text-cream/80')}>{p.score}</p>
-                    <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-cream/40">نقطة</p>
+                    <p className={cn('font-display text-[2.6rem] font-extrabold leading-none tabular-nums', champion ? 'text-amber-200' : 'text-stone-800/80')}>{p.score}</p>
+                    <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-stone-800/40">نقطة</p>
                   </div>
                 </div>
               </div>
@@ -167,8 +167,8 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
         {state.history.length > 0 && (
           <section className="mt-6">
             <SectionLabel className="mb-2">ملخص الجولات</SectionLabel>
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035]">
-              <div className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-white/10 px-3.5 py-2.5 text-[0.62rem] font-bold uppercase tracking-wider text-cream/40">
+            <div className="overflow-hidden rounded-3xl border border-black/[0.08] bg-white/[0.035]">
+              <div className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-black/[0.08] px-3.5 py-2.5 text-[0.62rem] font-bold uppercase tracking-wider text-stone-800/40">
                 <span>اللعبة</span>
                 {sorted.map((p) => (
                   <span key={p.pid} className="flex w-14 items-center justify-end gap-1">
@@ -181,14 +181,14 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
                 const vals = sorted.map((p) => h.gains[p.pid] || 0);
                 const max = Math.max(...vals);
                 return (
-                  <div key={h.roundNumber} className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-white/5 px-3.5 py-2.5 last:border-b-0">
+                  <div key={h.roundNumber} className="grid grid-cols-[1fr_auto_auto] items-center gap-2 border-b border-black/[0.05] px-3.5 py-2.5 last:border-b-0">
                     <span className="flex min-w-0 items-center gap-2 text-sm">
                       <span className="text-base">{h.modeEmoji || MODE_META[h.modeId]?.emoji}</span>
-                      <span className="truncate font-semibold text-cream/80">{h.modeName}</span>
+                      <span className="truncate font-semibold text-stone-800/80">{h.modeName}</span>
                     </span>
                     {sorted.map((p) => {
                       const g = h.gains[p.pid] || 0;
-                      return <span key={p.pid} className={cn('w-14 text-left font-display text-sm font-extrabold tabular-nums', g > 0 && g === max ? 'text-emerald-300' : g > 0 ? 'text-cream/75' : 'text-cream/30')} dir="ltr">+{g}</span>;
+                      return <span key={p.pid} className={cn('w-14 text-left font-display text-sm font-extrabold tabular-nums', g > 0 && g === max ? 'text-emerald-300' : g > 0 ? 'text-stone-800/75' : 'text-stone-800/30')} dir="ltr">+{g}</span>;
                     })}
                   </div>
                 );
@@ -205,7 +205,7 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
               <Btn variant="soft" size="md" className="w-full" onClick={toLobby} loading={busy === 'lobby'} disabled={busy !== null}>العودة إلى اللوبي</Btn>
             </>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-center text-sm text-cream/60">
+            <div className="rounded-2xl border border-black/[0.08] bg-white/75 px-4 py-3.5 text-center text-sm text-stone-800/60">
               <span className="animate-blink inline-block">بانتظار المضيف لبدء إعادة المباراة...</span>
             </div>
           )}

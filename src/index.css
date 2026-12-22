@@ -3,25 +3,25 @@
 @source "./";
 
 @theme {
-  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif;
+  --font-display: "Cairo", system-ui, sans-serif;
+  --font-body: "Cairo", system-ui, sans-serif;
 
-  --color-ink: #111318;
-  --color-ink-2: #181c24;
-  --color-ink-3: #202632;
-  --color-cream: #f5f1e8;
-  --color-muted: #b8b3a8;
-  --color-hot: #d7b36a;
-  --color-lime: #8fd3b6;
+  --color-ink: #f6f3ee;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #eef1f5;
+  --color-cream: #1f2937;
+  --color-muted: #6b7280;
+  --color-hot: #d69a3a;
+  --color-lime: #4fbf9a;
   --color-sunny: #f0c36a;
-  --color-electric: #9dc7ff;
+  --color-electric: #7aa7e8;
   --color-coral: #e39a8c;
-  --color-danger: #ff9b9b;
+  --color-danger: #dc6b6b;
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --sat: env(safe-area-inset-top, 0px);
     --sab: env(safe-area-inset-bottom, 0px);
     --sal: env(safe-area-inset-left, 0px);
@@ -44,9 +44,9 @@
     font-family: var(--font-body);
     color: var(--color-cream);
     background:
-      radial-gradient(1200px 700px at 10% -10%, rgba(215, 179, 106, 0.08), transparent 55%),
-      radial-gradient(900px 600px at 100% 0%, rgba(143, 211, 182, 0.06), transparent 50%),
-      var(--color-ink);
+      radial-gradient(1000px 700px at 0% -10%, rgba(214, 154, 58, 0.10), transparent 55%),
+      radial-gradient(900px 600px at 100% 0%, rgba(122, 167, 232, 0.10), transparent 50%),
+      #f6f3ee;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -69,8 +69,8 @@
   }
 
   ::selection {
-    background: rgba(124, 108, 255, 0.35);
-    color: white;
+    background: rgba(214, 154, 58, 0.22);
+    color: #1f2937;
   }
 }
 

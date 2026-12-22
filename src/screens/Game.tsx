@@ -37,13 +37,13 @@ interface GameProps {
 
 function ScorePill({ player, isMe, gain, online }: { player: Player; isMe: boolean; gain: number; online: boolean }) {
   return (
-    <div className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl border px-2.5 py-2.5 transition-colors', isMe ? 'border-white/18 bg-white/[0.08]' : 'border-white/10 bg-white/[0.04]')}>
+    <div className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl border px-2.5 py-2.5 transition-colors', isMe ? 'border-white/18 bg-white/90' : 'border-black/[0.08] bg-white/75')}>
       <div className="relative">
         <Avatar emoji={player.avatar} size="sm" dim={!online} />
         <span className={cn('absolute -bottom-0.5 -left-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#161a22]', online ? 'bg-emerald-400' : 'bg-amber-400')} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[0.7rem] font-semibold leading-tight text-cream/55">{player.name}{isMe && <span className="me-1 text-cream/35"> · أنت</span>}</p>
+        <p className="truncate text-[0.7rem] font-semibold leading-tight text-stone-800/55">{player.name}{isMe && <span className="me-1 text-stone-800/35"> · أنت</span>}</p>
         <p className="font-display text-[1.4rem] font-extrabold leading-none tabular-nums">{player.score}</p>
       </div>
       {gain > 0 && <span key={`${player.pid}-${player.score}-${gain}`} className="animate-pop shrink-0 rounded-lg bg-emerald-400/15 px-1.5 py-0.5 font-display text-sm font-extrabold text-emerald-200">+{gain}</span>}
@@ -77,11 +77,11 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
   if (state.phase === 'finished') return <Results state={state} connected={connected} onLeave={onLeave} />;
   if (!round || !me || !them) {
     return (
-      <div className="min-h-dvh bg-ink text-cream flex items-center justify-center p-6 text-center">
+      <div className="min-h-dvh bg-[#f6f3ee] text-stone-800 flex items-center justify-center p-6 text-center">
         <div>
           <div className="text-3xl mb-3">🎪</div>
           <p className="font-display text-lg font-bold">جارٍ تحميل الجولة...</p>
-          <p className="mt-2 text-sm text-cream/50">إذا استمر هذا، حدّث الصفحة.</p>
+          <p className="mt-2 text-sm text-stone-800/50">إذا استمر هذا، حدّث الصفحة.</p>
         </div>
       </div>
     );
@@ -95,7 +95,7 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
   const offlineText = !connected ? 'انقطع اتصالك — جارٍ إعادة الاتصال...' : them && !them.connected ? `${them.name} فقد الاتصال — بانتظار عودته...` : null;
 
   return (
-    <div style={accentStyle} className="relative flex h-dvh flex-col overflow-hidden bg-ink text-cream">
+    <div style={accentStyle} className="relative flex h-dvh flex-col overflow-hidden bg-[#f6f3ee] text-stone-800">
       <Backdrop colors={accent} />
 
       <div aria-hidden className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
@@ -116,12 +116,12 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
           )}
 
           <div className="flex items-center gap-2 pt-3">
-            <button type="button" onClick={leave} aria-label="مغادرة المباراة" className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-sm text-cream/55 transition active:scale-90">✕</button>
+            <button type="button" onClick={leave} aria-label="مغادرة المباراة" className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-xl border border-black/[0.08] bg-white/80 text-sm text-stone-800/55 transition active:scale-90">✕</button>
             <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
               <span className="text-xl leading-none">{round.mode.emoji}</span>
               <span className="truncate font-display text-base font-extrabold tracking-[0.01em]">{round.mode.name}</span>
             </div>
-            <span className="shrink-0 rounded-lg border border-white/10 bg-white/[0.05] px-2 py-1 text-[0.68rem] font-bold tabular-nums text-cream/60" dir="ltr">{round.number}/{round.total}</span>
+            <span className="shrink-0 rounded-lg border border-black/[0.08] bg-white/80 px-2 py-1 text-[0.68rem] font-bold tabular-nums text-stone-800/60" dir="ltr">{round.number}/{round.total}</span>
           </div>
 
           <div className="mt-2.5 flex items-stretch gap-2">
@@ -138,22 +138,22 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
           ) : ModeView ? (
             <ModeView state={state} round={round} view={view} me={me} them={them} act={act} />
           ) : (
-            <p className="pt-10 text-center text-sm text-cream/50">جارٍ تحميل الجولة التالية...</p>
+            <p className="pt-10 text-center text-sm text-stone-800/50">جارٍ تحميل الجولة التالية...</p>
           )}
         </main>
 
         {toast && (
           <div className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center px-6">
-            <div className="animate-slide-in max-w-xs rounded-2xl border border-white/12 bg-[#1d212c]/95 px-4 py-2.5 text-center text-sm font-semibold text-cream shadow-2xl backdrop-blur">
+            <div className="animate-slide-in max-w-xs rounded-2xl border border-black/[0.10] bg-[#1d212c]/95 px-4 py-2.5 text-center text-sm font-semibold text-stone-800 shadow-2xl backdrop-blur">
               {toast}
             </div>
           </div>
         )}
 
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md px-4 pb-safe">
-          <div className="pointer-events-auto flex items-center justify-between gap-1 rounded-full border border-white/10 bg-[#181c25]/92 px-2 py-1.5 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto flex items-center justify-between gap-1 rounded-full border border-black/[0.08] bg-[#181c25]/92 px-2 py-1.5 shadow-2xl backdrop-blur-xl">
             {REACTIONS.map((e) => (
-              <button key={e} type="button" onClick={() => sendReaction(e)} aria-label={`تفاعل ${e}`} className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-full text-2xl leading-none transition-transform duration-100 active:scale-125 active:bg-white/10">
+              <button key={e} type="button" onClick={() => sendReaction(e)} aria-label={`تفاعل ${e}`} className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-full text-2xl leading-none transition-transform duration-100 active:scale-125 active:bg-black/[0.04]">
                 {e}
               </button>
             ))}

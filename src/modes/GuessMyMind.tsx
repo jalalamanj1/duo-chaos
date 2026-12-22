@@ -15,7 +15,7 @@ export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
         <div className="text-center">
           <div className="mb-2 flex justify-center"><PickerChips players={state.players} targetPid={dreamer.pid} label="صاحب الاختيار:" /></div>
           <h2 className="font-display text-[1.45rem] font-extrabold leading-snug text-balance">{view.question}</h2>
-          <p className="mt-2 text-sm text-cream/55">
+          <p className="mt-2 text-sm text-stone-800/55">
             {isDreamer ? `اختر ما كنت ستفعله أنت فعلاً. ${reader.name} سيحاول تخمينك.` : `${dreamer.name} اختار سراً. ماذا تتوقع؟`}
           </p>
         </div>
@@ -37,7 +37,7 @@ export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
         {myPick !== null ? (
           <WaitingDots text={theySubmitted ? 'لحظة الكشف...' : isDreamer ? `${reader.name} يحاول قراءة أفكارك` : `${dreamer.name} ما زال يختار`} />
         ) : (
-          <p className="text-center text-xs text-cream/40">🔒 يظل اختيارك سرياً حتى يثبت كلاكما.</p>
+          <p className="text-center text-xs text-stone-800/40">🔒 يظل اختيارك سرياً حتى يثبت كلاكما.</p>
         )}
       </div>
     );
@@ -68,8 +68,8 @@ export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
               disabled
               footer={
                 <div className="flex items-center gap-1">
-                  {isDreamerPick && <span className="rounded-md bg-white/12 px-1.5 py-0.5 text-[0.6rem] font-bold">{dreamer.avatar} اختياره</span>}
-                  {isReaderPick && <span className="rounded-md bg-white/12 px-1.5 py-0.5 text-[0.6rem] font-bold">{reader.avatar} توقعه</span>}
+                  {isDreamerPick && <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold">{dreamer.avatar} اختياره</span>}
+                  {isReaderPick && <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold">{reader.avatar} توقعه</span>}
                 </div>
               }
             />

@@ -10,17 +10,16 @@ export function Backdrop({ colors, className }: BackdropProps) {
   const [a, b] = colors;
   return (
     <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
-      <div className="absolute inset-0 bg-[#111318]" />
+      <div className="absolute inset-0 bg-[#f6f3ee]" />
       <div
         className="absolute -top-28 -right-20 h-80 w-80 rounded-full blur-3xl animate-slow-float"
-        style={{ background: `radial-gradient(circle at 30% 30%, ${a}, transparent 70%)`, opacity: 0.38 }}
+        style={{ background: `radial-gradient(circle at 30% 30%, ${a}, transparent 70%)`, opacity: 0.28 }}
       />
       <div
         className="absolute -bottom-24 -left-20 h-96 w-96 rounded-full blur-3xl animate-slow-float-alt"
-        style={{ background: `radial-gradient(circle at 30% 30%, ${b}, transparent 72%)`, opacity: 0.3 }}
+        style={{ background: `radial-gradient(circle at 30% 30%, ${b}, transparent 72%)`, opacity: 0.22 }}
       />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-l from-transparent via-white/10 to-transparent" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,241,232,0.05),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.75),transparent_55%)]" />
     </div>
   );
 }
@@ -40,9 +39,9 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(function Btn(
   const variants: Record<string, string> = {
     primary:
       'text-[#14161c] shadow-[0_10px_30px_rgba(0,0,0,0.2)] hover:brightness-105',
-    secondary: 'border border-white/12 bg-white/[0.05] text-cream hover:bg-white/[0.09]',
-    soft: 'border border-white/10 bg-white/[0.04] text-cream/90 hover:bg-white/[0.08]',
-    ghost: 'bg-transparent text-cream/60 hover:bg-white/[0.05] hover:text-cream',
+    secondary: 'border border-black/[0.10] bg-white/80 text-stone-800 hover:bg-white/92',
+    soft: 'border border-black/[0.08] bg-white/75 text-stone-800/90 hover:bg-white/90',
+    ghost: 'bg-transparent text-stone-800/60 hover:bg-white/80 hover:text-stone-800',
     danger: 'border border-red-400/25 bg-red-400/10 text-red-100 hover:bg-red-400/15',
   };
   const sizes: Record<string, string> = {
@@ -63,7 +62,7 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(function Btn(
       {loading && (
         <span
           aria-hidden
-          className="absolute h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+          className={cn('absolute h-4 w-4 animate-spin rounded-full border-2', variant === 'primary' ? 'border-black/20 border-t-black/70' : 'border-stone-300 border-t-stone-700')}
           style={{ insetInlineStart: 14 }}
         />
       )}
@@ -77,7 +76,7 @@ export function Avatar({ emoji, size = 'md', className, dim }: { emoji: string; 
   return (
     <div
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.07]',
+        'inline-flex shrink-0 items-center justify-center rounded-2xl border border-black/[0.08] bg-white/90',
         sizes[size],
         dim && 'opacity-35 grayscale',
         className,
@@ -90,7 +89,7 @@ export function Avatar({ emoji, size = 'md', className, dim }: { emoji: string; 
 
 export function Chip({ children, tone = 'default', className }: { children: ReactNode; tone?: 'default' | 'accent' | 'good' | 'warn'; className?: string }) {
   const tones = {
-    default: 'border-white/10 bg-white/[0.05] text-cream/75',
+    default: 'border-black/[0.08] bg-white/80 text-stone-800/75',
     accent: 'border-transparent text-[#14161c]',
     good: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200',
     warn: 'border-amber-400/25 bg-amber-400/10 text-amber-100',
@@ -105,16 +104,16 @@ export function Chip({ children, tone = 'default', className }: { children: Reac
 }
 
 export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn('text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cream/45', className)}>{children}</p>;
+  return <p className={cn('text-[0.68rem] font-bold uppercase tracking-[0.18em] text-stone-800/45', className)}>{children}</p>;
 }
 
 export function TimerBar({ endsAt, startedAt, className, label = 'الوقت المتبقي' }: { endsAt: number | null; startedAt: number | null; className?: string; label?: string }) {
   const remaining = useRemaining(endsAt, 100);
   if (!endsAt || !startedAt) {
     return (
-      <div className={cn('flex items-center gap-2 text-cream/35', className)}>
+      <div className={cn('flex items-center gap-2 text-stone-800/35', className)}>
         <span className="text-[0.68rem] font-semibold tracking-wide">بدون مؤقّت</span>
-        <div className="h-1.5 flex-1 rounded-full bg-white/[0.06]" />
+        <div className="h-1.5 flex-1 rounded-full bg-white/85" />
       </div>
     );
   }
@@ -127,12 +126,12 @@ export function TimerBar({ endsAt, startedAt, className, label = 'الوقت ا�
   return (
     <div className={cn('w-full', className)}>
       <div className="mb-1.5 flex items-end justify-between gap-3">
-        <span className="text-[0.68rem] font-semibold tracking-[0.08em] text-cream/45">{label}</span>
-        <span className={cn('font-display text-lg font-extrabold tabular-nums leading-none', danger ? 'text-red-300' : 'text-cream')}>
+        <span className="text-[0.68rem] font-semibold tracking-[0.08em] text-stone-800/45">{label}</span>
+        <span className={cn('font-display text-lg font-extrabold tabular-nums leading-none', danger ? 'text-red-300' : 'text-stone-800')}>
           {secs > 0 ? `${secs}ث` : 'انتهى الوقت'}
         </span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-white/90">
         <div className={cn('h-full rounded-full bg-gradient-to-l transition-[width] duration-100 ease-linear', bar)} style={{ width: `${pct * 100}%` }} />
       </div>
     </div>
@@ -141,7 +140,7 @@ export function TimerBar({ endsAt, startedAt, className, label = 'الوقت ا�
 
 export function Card({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <div className={cn('rounded-3xl border border-white/10 bg-white/[0.05] p-4 shadow-[0_8px_30px_rgba(0,0,0,0.12)]', className)} style={style}>
+    <div className={cn('rounded-3xl border border-black/[0.08] bg-white/80 p-4 shadow-[0_8px_30px_rgba(0,0,0,0.12)]', className)} style={style}>
       {children}
     </div>
   );
@@ -149,7 +148,7 @@ export function Card({ children, className, style }: { children: ReactNode; clas
 
 export function WaitingDots({ text = 'بانتظار الطرف الآخر', className }: { text?: string; className?: string }) {
   return (
-    <div className={cn('flex items-center justify-center gap-2 text-sm text-cream/60', className)}>
+    <div className={cn('flex items-center justify-center gap-2 text-sm text-stone-800/60', className)}>
       <span className="inline-flex gap-1">
         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cream/55 [animation-delay:0ms]" />
         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cream/55 [animation-delay:120ms]" />
@@ -162,11 +161,11 @@ export function WaitingDots({ text = 'بانتظار الطرف الآخر', cla
 
 export function EmptySeat({ label = 'بانتظار انضمام صديقك…' }: { label?: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-3 text-cream/45">
-      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-dashed border-white/20 bg-white/[0.03] text-lg">؟</div>
+    <div className="flex items-center gap-3 rounded-2xl border border-dashed border-black/[0.10] bg-white/70 p-3 text-stone-800/45">
+      <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-dashed border-black/[0.14] bg-white/70 text-lg">؟</div>
       <div className="min-w-0">
         <p className="truncate font-display text-sm font-semibold">{label}</p>
-        <p className="text-xs text-cream/35">شارك الرمز أو الرابط</p>
+        <p className="text-xs text-stone-800/35">شارك الرمز أو الرابط</p>
       </div>
     </div>
   );
@@ -193,7 +192,7 @@ export function PlayerPill({
     <div
       className={cn(
         'relative flex items-center gap-3 rounded-2xl border p-3 transition-all',
-        active ? 'border-white/20 bg-white/[0.09]' : 'border-white/10 bg-white/[0.04]',
+        active ? 'border-black/[0.14] bg-white/92' : 'border-black/[0.08] bg-white/75',
         highlight === 'good' && 'border-emerald-400/30 bg-emerald-400/10',
         highlight === 'bad' && 'opacity-70',
       )}
@@ -210,13 +209,13 @@ export function PlayerPill({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <p className="truncate font-display text-[0.95rem] font-bold">{name}</p>
-          {isYou && <span className="shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 text-[0.58rem] font-bold uppercase tracking-wide text-cream/60">أنت</span>}
+          {isYou && <span className="shrink-0 rounded-md bg-black/[0.04] px-1.5 py-0.5 text-[0.58rem] font-bold uppercase tracking-wide text-stone-800/60">أنت</span>}
         </div>
-        <p className="text-xs text-cream/45">{connected === false ? 'بانتظار إعادة الاتصال…' : 'جاهز للفوضى'}</p>
+        <p className="text-xs text-stone-800/45">{connected === false ? 'بانتظار إعادة الاتصال…' : 'جاهز للفوضى'}</p>
       </div>
       <div className="shrink-0 text-left">
         <p className="font-display text-2xl font-extrabold leading-none tabular-nums">{score}</p>
-        <p className="mt-0.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-cream/35">نقطة</p>
+        <p className="mt-0.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-stone-800/35">نقطة</p>
       </div>
     </div>
   );
@@ -241,12 +240,12 @@ export function OptionCard({
   className?: string;
 }) {
   const styles: Record<string, string> = {
-    idle: 'border-white/10 bg-white/[0.045] hover:bg-white/[0.08] hover:border-white/20',
-    selected: 'border-[color:var(--accent-1,#d7b36a)] bg-white/[0.1] shadow-[0_0_0_1px_var(--accent-1,#d7b36a),0_10px_30px_rgba(0,0,0,0.16)]',
+    idle: 'border-black/[0.08] bg-white/80 hover:bg-white/90 hover:border-black/[0.14]',
+    selected: 'border-[color:var(--accent-1,#d7b36a)] bg-white/95 shadow-[0_0_0_1px_var(--accent-1,#d7b36a),0_10px_30px_rgba(0,0,0,0.16)]',
     correct: 'border-emerald-400/50 bg-emerald-400/10',
     wrong: 'border-red-400/35 bg-red-400/[0.07] opacity-75',
-    dim: 'border-white/5 bg-white/[0.02] opacity-45',
-    muted: 'border-white/10 bg-white/[0.03] opacity-55',
+    dim: 'border-black/[0.05] bg-white/60 opacity-45',
+    muted: 'border-black/[0.08] bg-white/70 opacity-55',
   };
   return (
     <button
@@ -263,7 +262,7 @@ export function OptionCard({
         <span
           className={cn(
             'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold',
-            state === 'selected' ? 'bg-white/15 text-white' : 'bg-white/[0.07] text-cream/55',
+            state === 'selected' ? 'bg-black/[0.06] text-white' : 'bg-white/90 text-stone-800/55',
           )}
         >
           {letter}
@@ -290,15 +289,15 @@ export function ResultBanner({
 }) {
   const tones = {
     good: 'border-emerald-400/25 bg-emerald-400/10',
-    bad: 'border-white/10 bg-white/[0.05]',
-    neutral: 'border-white/10 bg-white/[0.05]',
+    bad: 'border-black/[0.08] bg-white/80',
+    neutral: 'border-black/[0.08] bg-white/80',
     fire: 'border-amber-300/25 bg-gradient-to-b from-amber-300/10 to-rose-400/10',
   };
   return (
     <div className={cn('animate-pop rounded-3xl border px-4 py-4 text-center', tones[tone], className)}>
       <div className="mb-2 text-4xl leading-none">{emoji}</div>
       <p className="font-display text-xl font-extrabold leading-tight">{title}</p>
-      {subtitle && <p className="mt-1 text-sm text-cream/65">{subtitle}</p>}
+      {subtitle && <p className="mt-1 text-sm text-stone-800/65">{subtitle}</p>}
     </div>
   );
 }
@@ -330,11 +329,11 @@ export function AutoBar({
   const secs = Math.max(0, Math.ceil(remaining / 1000));
   return (
     <div className={cn('space-y-1.5', className)}>
-      <div className="flex items-center justify-between text-[0.68rem] font-semibold tracking-wide text-cream/45">
+      <div className="flex items-center justify-between text-[0.68rem] font-semibold tracking-wide text-stone-800/45">
         <span>{label}</span>
         <span className="tabular-nums">{secs}ث</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
+      <div className="h-1.5 overflow-hidden rounded-full bg-white/90">
         <div className="h-full rounded-full bg-gradient-to-l from-[var(--accent-1,#d7b36a)] to-[var(--accent-2,#8fd3b6)] transition-[width] duration-100 ease-linear" style={{ width: `${pct * 100}%` }} />
       </div>
     </div>

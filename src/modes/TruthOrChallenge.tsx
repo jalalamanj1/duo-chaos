@@ -11,7 +11,7 @@ function ChoiceCard({ kind, onClick, faded }: { kind: 'truth' | 'challenge'; onC
     <Comp
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`flex min-h-[158px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-white/12 p-4 text-center transition-all duration-150 ${faded ? 'opacity-40' : 'active:scale-[0.98] hover:border-white/28'} ${onClick ? 'cursor-pointer' : ''}`}
+      className={`flex min-h-[158px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-black/[0.10] p-4 text-center transition-all duration-150 ${faded ? 'opacity-40' : 'active:scale-[0.98] hover:border-white/28'} ${onClick ? 'cursor-pointer' : ''}`}
       style={{
         backgroundImage: truth
           ? 'linear-gradient(160deg, rgba(124,108,255,0.35), rgba(124,108,255,0.08))'
@@ -20,7 +20,7 @@ function ChoiceCard({ kind, onClick, faded }: { kind: 'truth' | 'challenge'; onC
     >
       <span className="text-[2.5rem] leading-none">{truth ? '🫣' : '🔥'}</span>
       <span className="font-display text-xl font-extrabold">{truth ? 'حقيقة' : 'تحدٍ'}</span>
-      <span className="text-[0.74rem] leading-snug text-cream/60">{truth ? 'جاوب بصدق' : 'نفّذ التحدي'}</span>
+      <span className="text-[0.74rem] leading-snug text-stone-800/60">{truth ? 'جاوب بصدق' : 'نفّذ التحدي'}</span>
     </Comp>
   );
 }
@@ -28,14 +28,14 @@ function ChoiceCard({ kind, onClick, faded }: { kind: 'truth' | 'challenge'; onC
 function VerdictButton({ emoji, label, pts, tone, onClick }: { emoji: string; label: string; pts: string; tone: 'fire' | 'funny' | 'meh'; onClick: () => void }) {
   const tones = {
     fire: 'border-amber-300/40 bg-amber-300/10',
-    funny: 'border-white/15 bg-white/[0.06]',
-    meh: 'border-white/10 bg-white/[0.03] opacity-80',
+    funny: 'border-black/[0.10] bg-white/85',
+    meh: 'border-black/[0.08] bg-white/70 opacity-80',
   };
   return (
     <button type="button" onClick={onClick} className={`flex touch-manipulation flex-col items-center gap-0.5 rounded-2xl border px-2 py-3 transition-all duration-150 active:scale-95 ${tones[tone]}`}>
       <span className="text-[1.7rem] leading-none">{emoji}</span>
       <span className="font-display text-sm font-extrabold leading-tight">{label}</span>
-      <span className="text-[0.68rem] font-bold text-cream/55">{pts}</span>
+      <span className="text-[0.68rem] font-bold text-stone-800/55">{pts}</span>
     </button>
   );
 }
@@ -52,9 +52,9 @@ export function TruthOrChallenge({ state, round, view, me, act }: ModeProps) {
     return (
       <div className="space-y-4">
         <div className="text-center">
-          <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-cream/40">{turnLabel}</p>
+          <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-stone-800/40">{turnLabel}</p>
           <h2 className="mt-1 font-display text-2xl font-extrabold">{isPerformer ? `دورك يا ${me.name}` : `دور ${performer.name}`}</h2>
-          <p className="mt-1 text-sm text-cream/55">{isPerformer ? `اختر مسارك. ${judge.name} سيقيّم النتيجة.` : `${performer.name} يختار الآن...`}</p>
+          <p className="mt-1 text-sm text-stone-800/55">{isPerformer ? `اختر مسارك. ${judge.name} سيقيّم النتيجة.` : `${performer.name} يختار الآن...`}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           {isPerformer ? (
@@ -72,7 +72,7 @@ export function TruthOrChallenge({ state, round, view, me, act }: ModeProps) {
         {isPerformer ? (
           <>
             <Btn variant="ghost" size="sm" className="w-full" onClick={() => act({ type: 'skip' })}>تخطي هذا الدور 🙈</Btn>
-            <p className="text-center text-xs text-cream/40">التخطي متاح دائماً وبدون أي حرج.</p>
+            <p className="text-center text-xs text-stone-800/40">التخطي متاح دائماً وبدون أي حرج.</p>
           </>
         ) : (
           <WaitingDots text={`${performer.name} يقرر...`} />
@@ -85,19 +85,19 @@ export function TruthOrChallenge({ state, round, view, me, act }: ModeProps) {
     const kind = view.kindOfTask as 'truth' | 'challenge';
     return (
       <div className="space-y-4">
-        <div className="flex items-center justify-between"><KindChip kind={kind} /><span className="text-[0.66rem] font-bold tracking-[0.14em] text-cream/40">{turnLabel}</span></div>
+        <div className="flex items-center justify-between"><KindChip kind={kind} /><span className="text-[0.66rem] font-bold tracking-[0.14em] text-stone-800/40">{turnLabel}</span></div>
         <PromptCard label={kind === 'truth' ? 'حقيقة' : 'تحدٍ'}>{view.prompt}</PromptCard>
         {isPerformer ? (
           <>
-            <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-3">
+            <div className="rounded-3xl border border-black/[0.08] bg-white/75 p-3">
               <textarea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value.slice(0, MAX_LEN))}
                 rows={kind === 'truth' ? 4 : 3}
                 placeholder={kind === 'truth' ? 'اكتب إجابتك بصراحة...' : 'اكتب ما حدث بعد التنفيذ (أو اتركها فارغة واضغط تم).'}
-                className="w-full resize-none rounded-2xl border border-white/10 bg-black/25 px-3.5 py-3 text-[0.98rem] leading-relaxed text-cream placeholder:text-cream/30 focus:border-white/30 focus:outline-none"
+                className="w-full resize-none rounded-2xl border border-black/[0.08] bg-black/[0.04] px-3.5 py-3 text-[0.98rem] leading-relaxed text-stone-800 placeholder:text-stone-400 focus:border-black/[0.18] focus:outline-none"
               />
-              <div className="mt-1 px-1 text-left text-[0.7rem] tabular-nums text-cream/40" dir="ltr">{draft.length}/{MAX_LEN}</div>
+              <div className="mt-1 px-1 text-left text-[0.7rem] tabular-nums text-stone-800/40" dir="ltr">{draft.length}/{MAX_LEN}</div>
             </div>
             <Btn
               variant="primary"
@@ -111,7 +111,7 @@ export function TruthOrChallenge({ state, round, view, me, act }: ModeProps) {
             <Btn variant="ghost" size="sm" className="w-full" onClick={() => act({ type: 'skip' })}>تخطي 🙈</Btn>
           </>
         ) : (
-          <div className="rounded-3xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-8">
+          <div className="rounded-3xl border border-dashed border-black/[0.10] bg-white/60 px-4 py-8">
             <WaitingDots text={`${performer.name} ينفّذ ${kind === 'truth' ? 'الحقيقة' : 'التحدي'} الآن...`} />
           </div>
         )}
@@ -123,11 +123,11 @@ export function TruthOrChallenge({ state, round, view, me, act }: ModeProps) {
     const responseText = view.response?.text ?? '';
     return (
       <div className="space-y-4">
-        <div className="flex items-center justify-between"><KindChip kind={view.kindOfTask} /><span className="text-[0.66rem] font-bold tracking-[0.14em] text-cream/40">{turnLabel}</span></div>
+        <div className="flex items-center justify-between"><KindChip kind={view.kindOfTask} /><span className="text-[0.66rem] font-bold tracking-[0.14em] text-stone-800/40">{turnLabel}</span></div>
         <PromptCard label="المهمة">{view.prompt}</PromptCard>
         <EntryCard player={performer} text={responseText} label={view.kindOfTask === 'truth' ? 'إجابته' : 'تنفيذه'} />
         {!isPerformer ? (
-          <div className="animate-rise space-y-3 rounded-3xl border border-white/10 bg-black/20 p-4">
+          <div className="animate-rise space-y-3 rounded-3xl border border-black/[0.08] bg-black/[0.03] p-4">
             <p className="text-center font-display text-lg font-extrabold">قيّم الأداء يا {me.name}</p>
             <div className="grid grid-cols-3 gap-2">
               <VerdictButton emoji="🔥" label="أسطوري" pts="+2" tone="fire" onClick={() => act({ type: 'rate', rating: 2 })} />
@@ -150,7 +150,7 @@ export function TruthOrChallenge({ state, round, view, me, act }: ModeProps) {
       : { emoji: '😐', tone: 'bad' as const, title: 'جمهور قاسٍ اليوم.', sub: 'لا نقاط هذه المرة.' };
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between"><KindChip kind={view.kindOfTask} /><span className="text-[0.66rem] font-bold tracking-[0.14em] text-cream/40">{turnLabel}</span></div>
+      <div className="flex items-center justify-between"><KindChip kind={view.kindOfTask} /><span className="text-[0.66rem] font-bold tracking-[0.14em] text-stone-800/40">{turnLabel}</span></div>
       <ResultBanner tone={cfg.tone} emoji={cfg.emoji} title={cfg.title} subtitle={`${performer.name} +${rating} · الحكم من ${judge.name}`} />
       <PromptCard label="المهمة">{view.prompt}</PromptCard>
       <EntryCard player={performer} text={view.response?.text ?? ''} label={view.kindOfTask === 'truth' ? 'الإجابة' : 'التنفيذ'} />

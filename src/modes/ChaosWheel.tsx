@@ -122,7 +122,7 @@ export function ChaosWheel({ state, round, view, me, act }: ModeProps) {
     return (
       <div className="space-y-4">
         <div className="text-center">
-          <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-cream/40">{turnLabel}</p>
+          <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-stone-800/40">{turnLabel}</p>
           <h2 className="mt-1 font-display text-2xl font-extrabold">{isSpinner ? `دورك يا ${me.name}` : `${spinner.name} سيدير العجلة`}</h2>
         </div>
         {wheelEl}
@@ -147,7 +147,7 @@ export function ChaosWheel({ state, round, view, me, act }: ModeProps) {
         {!spinDone ? (
           <div className="text-center">
             <p className="animate-blink font-display text-xl font-extrabold">🎡 العجلة تختار...</p>
-            <p className="mt-1 text-sm text-cream/50">لا تراجع الآن.</p>
+            <p className="mt-1 text-sm text-stone-800/50">لا تراجع الآن.</p>
           </div>
         ) : (
           <div className="animate-rise space-y-3">
@@ -159,7 +159,7 @@ export function ChaosWheel({ state, round, view, me, act }: ModeProps) {
             <PromptCard label={isSpinner ? 'تحديك' : `تحدي ${spinner.name}`}>{view.prompt}</PromptCard>
             {isSpinner ? (
               <>
-                <textarea value={draft} onChange={(e) => setDraft(e.target.value.slice(0, 300))} rows={2} placeholder="اختياري: اكتب ما حدث بعد التنفيذ..." className="w-full resize-none rounded-2xl border border-white/10 bg-black/25 px-3.5 py-3 text-[0.95rem] leading-relaxed text-cream placeholder:text-cream/30 focus:border-white/30 focus:outline-none" />
+                <textarea value={draft} onChange={(e) => setDraft(e.target.value.slice(0, 300))} rows={2} placeholder="اختياري: اكتب ما حدث بعد التنفيذ..." className="w-full resize-none rounded-2xl border border-black/[0.08] bg-black/[0.04] px-3.5 py-3 text-[0.95rem] leading-relaxed text-stone-800 placeholder:text-stone-400 focus:border-black/[0.18] focus:outline-none" />
                 <Btn variant="primary" size="lg" className="w-full" onClick={() => act({ type: 'done', text: draft.trim() })}>تم التنفيذ ✅</Btn>
                 <Btn variant="ghost" size="sm" className="w-full" onClick={() => act({ type: 'skip' })}>تراجعت 🙈</Btn>
               </>
@@ -177,12 +177,12 @@ export function ChaosWheel({ state, round, view, me, act }: ModeProps) {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-display text-xs font-extrabold text-[#1a1530]" style={{ backgroundColor: segment?.color || '#f3c969' }}>{segment?.emoji} {segment?.label}</span>
-          <span className="text-[0.66rem] font-bold tracking-[0.14em] text-cream/40">{turnLabel}</span>
+          <span className="text-[0.66rem] font-bold tracking-[0.14em] text-stone-800/40">{turnLabel}</span>
         </div>
         <PromptCard label="طلبت العجلة">{view.prompt}</PromptCard>
         <EntryCard player={spinner} text={view.response?.text ?? ''} label="التنفيذ" />
         {!isSpinner ? (
-          <div className="animate-rise space-y-3 rounded-3xl border border-white/10 bg-black/20 p-4">
+          <div className="animate-rise space-y-3 rounded-3xl border border-black/[0.08] bg-black/[0.03] p-4">
             <p className="text-center font-display text-lg font-extrabold">قيّم الأداء يا {me.name}</p>
             <div className="grid grid-cols-3 gap-2">
               <Verdict emoji="🔥" label="أسطوري" pts="+2" tone="fire" onClick={() => act({ type: 'rate', rating: 2 })} />
@@ -214,12 +214,12 @@ export function ChaosWheel({ state, round, view, me, act }: ModeProps) {
 }
 
 function Verdict({ emoji, label, pts, tone, onClick }: { emoji: string; label: string; pts: string; tone: 'fire' | 'funny' | 'meh'; onClick: () => void }) {
-  const tones = { fire: 'border-amber-300/40 bg-amber-300/10', funny: 'border-white/15 bg-white/[0.06]', meh: 'border-white/10 bg-white/[0.03] opacity-80' };
+  const tones = { fire: 'border-amber-300/40 bg-amber-300/10', funny: 'border-black/[0.10] bg-white/85', meh: 'border-black/[0.08] bg-white/70 opacity-80' };
   return (
     <button type="button" onClick={onClick} className={`flex touch-manipulation flex-col items-center gap-0.5 rounded-2xl border px-2 py-3 transition-all duration-150 active:scale-95 ${tones[tone]}`}>
       <span className="text-[1.7rem] leading-none">{emoji}</span>
       <span className="font-display text-sm font-extrabold leading-tight">{label}</span>
-      <span className="text-[0.68rem] font-bold text-cream/55">{pts}</span>
+      <span className="text-[0.68rem] font-bold text-stone-800/55">{pts}</span>
     </button>
   );
 }

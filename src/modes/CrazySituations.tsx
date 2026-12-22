@@ -12,7 +12,7 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
       <div className="space-y-4">
         <Dots total={view.totalItems} current={view.itemIndex} />
         <div className="text-center">
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cream/40">الموقف {view.itemIndex + 1} من {view.totalItems}</p>
+          <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-stone-800/40">الموقف {view.itemIndex + 1} من {view.totalItems}</p>
           <h2 className="mt-2 font-display text-[1.45rem] font-extrabold leading-snug text-balance">{view.situation}</h2>
         </div>
         <div className="space-y-2.5">
@@ -33,7 +33,7 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
         {myPick !== null ? (
           <WaitingDots text={theySubmitted ? 'لحظة الكشف...' : `${them.name} ما زال يختار`} />
         ) : (
-          <p className="text-center text-xs text-cream/40">ردّك يبقى سرياً حتى يختار كلاكما 🤫</p>
+          <p className="text-center text-xs text-stone-800/40">ردّك يبقى سرياً حتى يختار كلاكما 🤫</p>
         )}
       </div>
     );
@@ -45,7 +45,7 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
     <div className="space-y-4">
       <Dots total={view.totalItems} current={view.itemIndex} />
       <div className="text-center">
-        <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cream/40">الموقف {view.itemIndex + 1} من {view.totalItems}</p>
+        <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-stone-800/40">الموقف {view.itemIndex + 1} من {view.totalItems}</p>
         <h2 className="mt-2 font-display text-[1.35rem] font-extrabold leading-snug text-balance">{view.situation}</h2>
       </div>
       <div className="space-y-2.5">
@@ -53,9 +53,9 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
           const pickers = state.players.filter((p) => picks[p.pid] === i);
           const picked = pickers.length > 0;
           return (
-            <div key={i} className={cn('rounded-2xl border p-3.5', picked ? 'border-white/20 bg-white/[0.08]' : 'border-white/5 bg-white/[0.02] opacity-45')}>
+            <div key={i} className={cn('rounded-2xl border p-3.5', picked ? 'border-black/[0.14] bg-white/90' : 'border-black/[0.05] bg-white/60 opacity-45')}>
               <div className="flex items-start gap-3">
-                <span className={cn('mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold', picked ? 'bg-white/15 text-white' : 'bg-white/[0.06] text-cream/40')}>
+                <span className={cn('mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold', picked ? 'bg-black/[0.06] text-white' : 'bg-white/85 text-stone-800/40')}>
                   {String.fromCharCode(65 + i)}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -63,7 +63,7 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
                   {pickers.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {pickers.map((p) => (
-                        <span key={p.pid} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[0.7rem] font-semibold">
+                        <span key={p.pid} className="inline-flex items-center gap-1 rounded-full bg-black/[0.04] px-2 py-0.5 text-[0.7rem] font-semibold">
                           <span>{p.avatar}</span>{p.name}
                         </span>
                       ))}

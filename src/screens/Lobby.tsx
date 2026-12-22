@@ -83,7 +83,7 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
   }
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-ink text-cream">
+    <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
       <Backdrop colors={['#d7b36a', '#8fd3b6']} />
       <div className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-safe pb-safe">
         {!connected && (
@@ -93,7 +93,7 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
         )}
 
         <div className="flex items-center justify-between py-4">
-          <button type="button" onClick={leave} className="rounded-xl px-2 py-1 text-sm font-semibold text-cream/55 transition hover:text-cream">خروج</button>
+          <button type="button" onClick={leave} className="rounded-xl px-2 py-1 text-sm font-semibold text-stone-800/55 transition hover:text-stone-800">خروج</button>
           <Chip tone="good">مباشر</Chip>
         </div>
 
@@ -104,9 +104,9 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <SectionLabel>رمز الغرفة</SectionLabel>
-                <p className="mt-2 font-display text-[2.4rem] font-extrabold tracking-[0.22em] text-cream" dir="ltr">{state.code}</p>
+                <p className="mt-2 font-display text-[2.4rem] font-extrabold tracking-[0.22em] text-stone-800" dir="ltr">{state.code}</p>
               </div>
-              <button type="button" onClick={() => setShowQr((v) => !v)} className="rounded-2xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-cream/70 hover:bg-white/[0.09]">
+              <button type="button" onClick={() => setShowQr((v) => !v)} className="rounded-2xl border border-black/[0.08] bg-white/80 px-3 py-2 text-xs font-semibold text-stone-800/70 hover:bg-white/92">
                 {showQr ? 'إخفاء QR' : 'عرض QR'}
               </button>
             </div>
@@ -121,7 +121,7 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
               <Btn variant="secondary" size="md" onClick={() => copy(state.code, 'code')}>{copied === 'code' ? 'تم النسخ ✓' : 'نسخ الرمز'}</Btn>
               <Btn variant="secondary" size="md" onClick={share}>مشاركة الرابط</Btn>
             </div>
-            <button type="button" onClick={() => copy(inviteUrl, 'link')} className="w-full text-center text-xs font-semibold text-cream/45 underline decoration-white/15 underline-offset-4">
+            <button type="button" onClick={() => copy(inviteUrl, 'link')} className="w-full text-center text-xs font-semibold text-stone-800/45 underline decoration-stone-300 underline-offset-4">
               {copied === 'link' ? 'تم نسخ الرابط ✓' : 'نسخ رابط الدعوة'}
             </button>
           </Card>
@@ -131,17 +131,17 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
             {state.players.map((p) => {
               const isMe = p.pid === state.you;
               return (
-                <div key={p.pid} className={cn('flex items-center gap-3 rounded-2xl border p-3', isMe ? 'border-white/15 bg-white/[0.07]' : 'border-white/10 bg-white/[0.04]')}>
+                <div key={p.pid} className={cn('flex items-center gap-3 rounded-2xl border p-3', isMe ? 'border-black/[0.10] bg-white/90' : 'border-black/[0.08] bg-white/75')}>
                   <Avatar emoji={p.avatar} size="lg" />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <p className="truncate font-display text-base font-extrabold">{p.name}</p>
                       {p.pid === state.hostPid && <span className="rounded-md bg-amber-300/15 px-1.5 py-0.5 text-[0.6rem] font-bold text-amber-200">المضيف</span>}
-                      {isMe && <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[0.6rem] font-bold text-cream/60">أنت</span>}
+                      {isMe && <span className="rounded-md bg-black/[0.04] px-1.5 py-0.5 text-[0.6rem] font-bold text-stone-800/60">أنت</span>}
                     </div>
-                    <p className={cn('mt-0.5 text-xs font-semibold', p.ready ? 'text-emerald-300' : 'text-cream/40')}>{p.ready ? 'جاهز للبدء' : 'لم يجهز بعد'}</p>
+                    <p className={cn('mt-0.5 text-xs font-semibold', p.ready ? 'text-emerald-300' : 'text-stone-800/40')}>{p.ready ? 'جاهز للبدء' : 'لم يجهز بعد'}</p>
                   </div>
-                  <span className={cn('flex h-9 w-9 items-center justify-center rounded-xl text-base', p.ready ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/[0.05] text-cream/25')}>{p.ready ? '✓' : '•'}</span>
+                  <span className={cn('flex h-9 w-9 items-center justify-center rounded-xl text-base', p.ready ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/80 text-stone-800/25')}>{p.ready ? '✓' : '•'}</span>
                 </div>
               );
             })}
@@ -162,8 +162,8 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
                 {busy === 'start' ? 'جارٍ البدء...' : everyoneReady ? 'ابدأ الفوضى 🚀' : 'بانتظار جاهزية اللاعبَين'}
               </Btn>
             ) : (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-center text-sm text-cream/55">
-                {everyoneReady ? <span className="animate-pulse-soft font-semibold text-cream/80">المضيف سيبدأ اللعبة الآن...</span> : 'عندما يصبح اللاعبان جاهزين، سيبدأ المضيف الجولة.'}
+              <div className="rounded-2xl border border-black/[0.08] bg-white/75 px-4 py-3.5 text-center text-sm text-stone-800/55">
+                {everyoneReady ? <span className="animate-pulse-soft font-semibold text-stone-800/80">المضيف سيبدأ اللعبة الآن...</span> : 'عندما يصبح اللاعبان جاهزين، سيبدأ المضيف الجولة.'}
               </div>
             )}
           </div>
