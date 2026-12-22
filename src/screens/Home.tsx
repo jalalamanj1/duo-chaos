@@ -4,6 +4,8 @@ import { cn } from '../lib/utils';
 import type { Profile } from '../types';
 import { Backdrop, Btn, Card, ErrorNote, SectionLabel } from '../components/ui';
 
+const SPLASH_KEY = 'duo_chaos_splash_seen';
+
 interface HomeProps {
   connected: boolean;
   inviteCode: string | null;
@@ -22,6 +24,18 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
   const [joinOpen, setJoinOpen] = useState(false);
   const [busy, setBusy] = useState<'create' | 'join' | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showSplash, setShowSplash] = useState(() => {
+    try { return !sessionStorage.getItem(SPLASH_KEY); } catch { return true; }
+  });
+
+  useEffect(() => {
+    if (!showSplash) return;
+    const t = window.setTimeout(() => {
+      try { sessionStorage.setItem(SPLASH_KEY, '1'); } catch {}
+      setShowSplash(false);
+    }, 1800);
+    return () => window.clearTimeout(t);
+  }, [showSplash]);
 
   useEffect(() => {
     if (notice) setError(notice);
@@ -71,6 +85,23 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
     if (err) setError(err);
   }
 
+  if (showSplash) {
+    return (
+      <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
+        <Backdrop colors={['#d7b36a', '#8fd3b6']} />
+        <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col items-center justify-center px-5 text-center">
+          <div className="animate-rise">
+            <h1 className="font-display text-[4.8rem] font-extrabold leading-[0.88] tracking-tight">
+              <span className="block text-stone-800">ديو</span>
+              <span className="block bg-gradient-to-l from-[#d69a3a] via-[#e9c46a] to-[#7aa7e8] bg-clip-text pb-3 text-transparent">كايوس</span>
+            </h1>
+            <p className="mt-3 text-[1rem] font-medium text-stone-500">هاتفان. فوضى واحدة.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
       <Backdrop colors={['#d7b36a', '#8fd3b6']} />
@@ -81,15 +112,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
           </div>
         )}
 
-        <header className="pt-14 pb-2 text-center">
-          <h1 className="font-display text-[4.6rem] font-extrabold leading-[0.88] tracking-tight">
-            <span className="block text-stone-800">ديو</span>
-            <span className="block bg-gradient-to-l from-[#d69a3a] via-[#e9c46a] to-[#7aa7e8] bg-clip-text pb-3 text-transparent">كايوس</span>
-          </h1>
-          <p className="mt-2 text-[1rem] font-medium text-stone-500">هاتفان. فوضى واحدة.</p>
-        </header>
-
-        <main className="mt-8 space-y-4 pb-6">
+        <main className="mt-10 space-y-4 pb-6">
           <section className="rounded-3xl border border-black/[0.08] bg-white/85 p-4 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.16)]">
             <SectionLabel>اختر هويتك</SectionLabel>
             <input
