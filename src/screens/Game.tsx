@@ -142,7 +142,7 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
             <ScorePill player={them} isMe={false} gain={round.gains[them.pid] || 0} online={connected && them.connected} />
           </div>
 
-          <TimerBar className="mt-3" endsAt={round.endsAt} startedAt={round.stepStartedAt} />
+          {view.kind !== 'summary' && <TimerBar className="mt-3" endsAt={round.endsAt} startedAt={round.stepStartedAt} />}
         </header>
 
         <main className="no-scrollbar flex-1 overflow-y-auto px-4 pb-28 pt-4">
