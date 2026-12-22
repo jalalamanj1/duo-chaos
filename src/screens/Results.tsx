@@ -155,7 +155,7 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
                     <p className="mt-1 text-[0.7rem] text-stone-800/40">🏆 {roundsWon(p.pid)} جولات فاز بها</p>
                   </div>
                   <div className="shrink-0 text-left">
-                    <p className={cn('font-display text-[2.6rem] font-extrabold leading-none tabular-nums', champion ? 'text-amber-200' : 'text-stone-800/80')}>{p.score}</p>
+                    <p className={cn('font-display text-[2.6rem] font-extrabold leading-none tabular-nums', champion ? 'text-amber-800' : 'text-stone-800/80')}>{p.score}</p>
                     <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-stone-800/40">نقطة</p>
                   </div>
                 </div>

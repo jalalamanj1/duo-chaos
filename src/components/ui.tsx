@@ -114,32 +114,77 @@ export function SectionLabel({ children, className }: { children: ReactNode; cla
   return <p className={cn('text-[0.68rem] font-bold uppercase tracking-[0.18em] text-stone-800/45', className)}>{children}</p>;
 }
 
-export function TimerBar({ endsAt, startedAt, className, label = 'الوقت المتبقي' }: { endsAt: number | null; startedAt: number | null; className?: string; label?: string }) {
+export function TimerBar({ endsAt, startedAt, className, label = 'الوقت' }: { endsAt: number | null; startedAt: number | null; className?: string; label?: string }) {
   const remaining = useRemaining(endsAt, 100);
   if (!endsAt || !startedAt) {
     return (
-      <div className={cn('flex items-center gap-2 text-stone-800/35', className)}>
-        <span className="text-[0.68rem] font-semibold tracking-wide">بدون مؤقّت</span>
-        <div className="h-1.5 flex-1 rounded-full bg-white/85" />
+      <div className={cn('flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/80 px-3 py-2.5', className)}>
+        <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-[#f7f4ef]">
+          <span className="text-[10px] font-bold text-stone-400">∞</span>
+        </div>
+        <div className="min-w-0">
+          <p className="text-[0.68rem] font-semibold text-stone-500">{label}</p>
+          <p className="text-sm font-bold text-stone-700">بدون وقت محدد</p>
+        </div>
       </div>
     );
   }
   const total = Math.max(1, endsAt - startedAt);
-  const pct = progressOf(remaining, total);
-  const secs = Math.ceil(remaining / 1000);
+  const pct = Math.max(0, Math.min(1, remaining / total));
+  const secs = Math.max(0, Math.ceil(remaining / 1000));
   const danger = remaining <= 5000;
   const warn = remaining <= 10000;
-  const bar = danger ? 'from-red-400 to-orange-400' : warn ? 'from-amber-300 to-orange-400' : 'from-[var(--accent-1,#d7b36a)] to-[var(--accent-2,#8fd3b6)]';
+  const ring = danger ? '#e05a5a' : warn ? '#e2a23b' : '#d69a3a';
+  const track = danger ? 'rgba(224,90,90,0.12)' : warn ? 'rgba(226,162,59,0.12)' : 'rgba(214,154,58,0.12)';
+  const size = 52;
+  const stroke = 4.5;
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const dash = c * pct;
   return (
-    <div className={cn('w-full', className)}>
-      <div className="mb-1.5 flex items-end justify-between gap-3">
-        <span className="text-[0.68rem] font-semibold tracking-[0.08em] text-stone-800/45">{label}</span>
-        <span className={cn('font-display text-lg font-extrabold tabular-nums leading-none', danger ? 'text-red-300' : 'text-stone-800')}>
-          {secs > 0 ? `${secs}ث` : 'انتهى الوقت'}
-        </span>
+    <div className={cn('flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-white/85 px-3 py-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.04)]', className)}>
+      <div className="relative flex h-[52px] w-[52px] shrink-0 items-center justify-center">
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 -rotate-90">
+          <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
+          <circle
+            cx={size/2}
+            cy={size/2}
+            r={r}
+            fill="none"
+            stroke={ring}
+            strokeWidth={stroke}
+            strokeLinecap="round"
+            strokeDasharray={`${dash} ${c - dash}`}
+            style={{ transition: 'stroke-dasharray 100ms linear, stroke 200ms ease' }}
+          />
+        </svg>
+        <div className="absolute inset-[5px] rounded-full border border-black/[0.05] bg-[#fcfaf7]" />
+        <div className="relative flex flex-col items-center justify-center">
+          <span className={cn('font-display text-[1.05rem] font-extrabold leading-none tabular-nums', danger ? 'text-red-600' : 'text-stone-800')}>
+            {secs}
+          </span>
+          <span className="mt-0.5 text-[0.5rem] font-bold text-stone-400">ث</span>
+        </div>
+        <span
+          aria-hidden
+          className="absolute top-1/2 left-1/2 h-[18px] w-[2px] origin-bottom rounded-full"
+          style={{
+            background: ring,
+            transform: `translate(-50%, -100%) rotate(${pct * 360}deg)`,
+            transition: 'transform 100ms linear, background 200ms ease',
+            opacity: 0.85,
+          }}
+        />
+        <span aria-hidden className="absolute h-1.5 w-1.5 rounded-full" style={{ background: ring }} />
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-white/90">
-        <div className={cn('h-full rounded-full bg-gradient-to-l transition-[width] duration-100 ease-linear', bar)} style={{ width: `${pct * 100}%` }} />
+      <div className="min-w-0 flex-1">
+        <p className="text-[0.68rem] font-semibold text-stone-500">{label}</p>
+        <p className={cn('text-sm font-bold', danger ? 'text-red-600' : 'text-stone-800')}>
+          {secs > 0 ? 'الوقت يمشي...' : 'انتهى الوقت'}
+        </p>
+      </div>
+      <div className={cn('shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-extrabold tabular-nums', danger ? 'bg-red-50 text-red-600' : warn ? 'bg-amber-50 text-amber-700' : 'bg-[#fbf3e3] text-[#a06a12]')}>
+        {secs > 0 ? `${secs}ث` : '0'}
       </div>
     </div>
   );
@@ -269,7 +314,7 @@ export function OptionCard({
         <span
           className={cn(
             'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold',
-            state === 'selected' ? 'bg-[#d69a3a] text-white' : 'bg-white/90 text-stone-800/55',
+            state === 'selected' ? 'bg-[#d69a3a] text-stone-900' : 'bg-white/90 text-stone-800/55',
           )}
         >
           {letter}

@@ -14,7 +14,7 @@ function ChoiceCard({ kind, onClick, faded }: { kind: 'truth' | 'challenge'; onC
       className={`flex min-h-[158px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-black/[0.10] p-4 text-center transition-all duration-150 ${faded ? 'opacity-40' : 'active:scale-[0.98] hover:border-white/28'} ${onClick ? 'cursor-pointer' : ''}`}
       style={{
         backgroundImage: truth
-          ? 'linear-gradient(160deg, rgba(124,108,255,0.35), rgba(124,108,255,0.08))'
+          ? 'linear-gradient(160deg, rgba(214,154,58,0.25), rgba(124,108,255,0.08))'
           : 'linear-gradient(160deg, rgba(243,201,105,0.35), rgba(255,122,144,0.12))',
       }}
     >

@@ -37,16 +37,19 @@ interface GameProps {
 
 function ScorePill({ player, isMe, gain, online }: { player: Player; isMe: boolean; gain: number; online: boolean }) {
   return (
-    <div className={cn('flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl border px-2.5 py-2.5 transition-colors', isMe ? 'border-white/18 bg-white/90' : 'border-black/[0.08] bg-white/75')}>
-      <div className="relative">
+    <div className={cn('flex min-w-0 flex-1 items-center gap-3 rounded-2xl border px-3 py-3 transition-colors', isMe ? 'border-[#d69a3a]/30 bg-[#fffaf0]' : 'border-black/[0.08] bg-white/80')}>
+      <div className="relative shrink-0">
         <Avatar emoji={player.avatar} size="sm" dim={!online} />
-        <span className={cn('absolute -bottom-0.5 -left-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#161a22]', online ? 'bg-emerald-400' : 'bg-amber-400')} />
+        <span className={cn('absolute -bottom-0.5 -left-0.5 h-2.5 w-2.5 rounded-full border-2 border-white', online ? 'bg-emerald-500' : 'bg-amber-400')} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[0.7rem] font-semibold leading-tight text-stone-800/55">{player.name}{isMe && <span className="me-1 text-stone-800/35"> · أنت</span>}</p>
-        <p className="font-display text-[1.4rem] font-extrabold leading-none tabular-nums">{player.score}</p>
+        <div className="flex items-center gap-1.5">
+          <p className="truncate text-[0.78rem] font-semibold text-stone-600">{player.name}</p>
+          {isMe && <span className="shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-[0.58rem] font-bold text-amber-800">أنت</span>}
+        </div>
+        <p className="mt-0.5 font-display text-[1.6rem] font-extrabold leading-none tabular-nums text-stone-800">{player.score}</p>
       </div>
-      {gain > 0 && <span key={`${player.pid}-${player.score}-${gain}`} className="animate-pop shrink-0 rounded-lg bg-emerald-400/15 px-1.5 py-0.5 font-display text-sm font-extrabold text-emerald-200">+{gain}</span>}
+      {gain > 0 && <span key={`${player.pid}-${player.score}-${gain}`} className="animate-pop shrink-0 rounded-xl bg-emerald-50 px-2 py-1 font-display text-sm font-extrabold text-emerald-700">+{gain}</span>}
     </div>
   );
 }
@@ -70,7 +73,7 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
 
   const act = useCallback((action: Record<string, unknown>) => { sendAction(action); }, []);
   const leave = useCallback(() => {
-    const msg = state.phase === 'finished' ? 'مغادرة الغرفة؟' : 'مغادرة المباراة؟ سينتهي اللعب للطرفين.';
+    const msg = state.phase === 'finished' ? 'مغادرة النتائج؟' : 'مغادرة المباراة؟ سيتم إيقاف الجولة.';
     if (window.confirm(msg)) onLeave();
   }, [state.phase, onLeave]);
 
@@ -81,7 +84,7 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
         <div>
           <div className="text-3xl mb-3">🎪</div>
           <p className="font-display text-lg font-bold">جارٍ تحميل الجولة...</p>
-          <p className="mt-2 text-sm text-stone-800/50">إذا استمر هذا، حدّث الصفحة.</p>
+          <p className="mt-2 text-sm text-stone-500">إذا استمر هذا، حدّث الصفحة.</p>
         </div>
       </div>
     );
@@ -89,10 +92,11 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
 
   const meta = MODE_META[round.modeId];
   const accent = accentOf(round.modeId);
-  const accentStyle = { '--accent-1': accent[0], '--accent-2': accent[1], '--accent-glow': meta?.glow || 'rgba(124,108,255,0.35)' } as CSSProperties;
+  const accentStyle = { '--accent-1': accent[0], '--accent-2': accent[1], '--accent-glow': meta?.glow || 'rgba(214,154,58,0.25)' } as CSSProperties;
   const view = round.view || {};
   const ModeView = MODE_VIEWS[round.modeId];
-  const offlineText = !connected ? 'انقطع اتصالك — جارٍ إعادة الاتصال...' : them && !them.connected ? `${them.name} فقد الاتصال — بانتظار عودته...` : null;
+  const offlineText = !connected ? 'انقطع الاتصال — جارٍ إعادة الاتصال...' : them && !them.connected ? `${them.name} غير متصل — بانتظار العودة...` : null;
+  const progress = Math.round((round.number / Math.max(1, round.total)) * 100);
 
   return (
     <div style={accentStyle} className="relative flex h-dvh flex-col overflow-hidden bg-[#f6f3ee] text-stone-800">
@@ -100,31 +104,40 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
 
       <div aria-hidden className="pointer-events-none fixed inset-0 z-40 overflow-hidden">
         {reactions.map((r) => (
-          <span key={r.key} className="animate-float-up absolute bottom-24 text-4xl drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)] will-change-transform" style={{ left: `${r.left}%`, ['--drift' as string]: `${r.drift}px`, ['--spin' as string]: `${r.spin}deg` }}>
+          <span key={r.key} className="animate-float-up absolute bottom-24 text-4xl drop-shadow-[0_6px_12px_rgba(0,0,0,0.2)] will-change-transform" style={{ left: `${r.left}%`, ['--drift' as string]: `${r.drift}px`, ['--spin' as string]: `${r.spin}deg` }}>
             {r.emoji}
           </span>
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-md flex-col">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[440px] flex-col">
         <header className="px-4 pt-safe">
           {offlineText && (
-            <div className="animate-slide-in mt-2 flex items-center justify-center gap-2 rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-2 text-center text-xs font-semibold text-amber-200">
-              <span className="h-1.5 w-1.5 animate-blink rounded-full bg-amber-300" />
+            <div className="animate-slide-in mt-2 flex items-center justify-center gap-2 rounded-xl border border-amber-300/60 bg-amber-50 px-3 py-2 text-center text-xs font-semibold text-amber-800">
+              <span className="h-1.5 w-1.5 animate-blink rounded-full bg-amber-500" />
               {offlineText}
             </div>
           )}
 
-          <div className="flex items-center gap-2 pt-3">
-            <button type="button" onClick={leave} aria-label="مغادرة المباراة" className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-xl border border-black/[0.08] bg-white/80 text-sm text-stone-800/55 transition active:scale-90">✕</button>
-            <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-              <span className="text-xl leading-none">{round.mode.emoji}</span>
-              <span className="truncate font-display text-base font-extrabold tracking-[0.01em]">{round.mode.name}</span>
+          <div className="flex items-center gap-3 pt-3">
+            <button type="button" onClick={leave} aria-label="مغادرة المباراة" className="flex h-10 w-10 shrink-0 touch-manipulation items-center justify-center rounded-xl border border-black/[0.08] bg-white/85 text-stone-500 transition active:scale-95">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="text-xl leading-none">{round.mode.emoji}</span>
+                <span className="truncate font-display text-[1.05rem] font-extrabold text-stone-800">{round.mode.name}</span>
+              </div>
+              <div className="mt-1.5 flex items-center gap-2">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/[0.06]">
+                  <div className="h-full rounded-full bg-gradient-to-l from-[#d69a3a] to-[#e9c46a] transition-all duration-500" style={{ width: `${progress}%` }} />
+                </div>
+                <span className="shrink-0 text-[0.68rem] font-bold tabular-nums text-stone-500" dir="ltr">{round.number}/{round.total}</span>
+              </div>
             </div>
-            <span className="shrink-0 rounded-lg border border-black/[0.08] bg-white/80 px-2 py-1 text-[0.68rem] font-bold tabular-nums text-stone-800/60" dir="ltr">{round.number}/{round.total}</span>
           </div>
 
-          <div className="mt-2.5 flex items-stretch gap-2">
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
             <ScorePill player={me} isMe gain={round.gains[me.pid] || 0} online={connected} />
             <ScorePill player={them} isMe={false} gain={round.gains[them.pid] || 0} online={connected && them.connected} />
           </div>
@@ -132,28 +145,30 @@ export function Game({ state, connected, reactions, onLeave }: GameProps) {
           <TimerBar className="mt-3" endsAt={round.endsAt} startedAt={round.stepStartedAt} />
         </header>
 
-        <main className="no-scrollbar flex-1 overflow-y-auto px-5 pb-32 pt-4">
-          {view.kind === 'summary' ? (
-            <RoundSummary state={state} round={round} view={view} />
-          ) : ModeView ? (
-            <ModeView state={state} round={round} view={view} me={me} them={them} act={act} />
-          ) : (
-            <p className="pt-10 text-center text-sm text-stone-800/50">جارٍ تحميل الجولة التالية...</p>
-          )}
+        <main className="no-scrollbar flex-1 overflow-y-auto px-4 pb-28 pt-4">
+          <div className="rounded-[28px] border border-black/[0.07] bg-white/72 p-4 shadow-[0_10px_30px_rgba(31,41,55,0.05)] backdrop-blur-sm">
+            {view.kind === 'summary' ? (
+              <RoundSummary state={state} round={round} view={view} />
+            ) : ModeView ? (
+              <ModeView state={state} round={round} view={view} me={me} them={them} act={act} />
+            ) : (
+              <p className="pt-10 pb-10 text-center text-sm text-stone-500">هذه الجولة غير متاحة حالياً.</p>
+            )}
+          </div>
         </main>
 
         {toast && (
           <div className="pointer-events-none fixed inset-x-0 top-24 z-50 flex justify-center px-6">
-            <div className="animate-slide-in max-w-xs rounded-2xl border border-black/[0.10] bg-[#1d212c]/95 px-4 py-2.5 text-center text-sm font-semibold text-stone-800 shadow-2xl backdrop-blur">
+            <div className="animate-slide-in max-w-xs rounded-2xl border border-black/[0.08] bg-white/95 px-4 py-2.5 text-center text-sm font-semibold text-stone-800 shadow-xl backdrop-blur">
               {toast}
             </div>
           </div>
         )}
 
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-md px-4 pb-safe">
-          <div className="pointer-events-auto flex items-center justify-between gap-1 rounded-full border border-black/[0.08] bg-[#181c25]/92 px-2 py-1.5 shadow-2xl backdrop-blur-xl">
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[440px] px-4 pb-safe">
+          <div className="pointer-events-auto mb-2 flex items-center justify-between gap-1 rounded-[22px] border border-black/[0.08] bg-white/92 px-2 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl">
             {REACTIONS.map((e) => (
-              <button key={e} type="button" onClick={() => sendReaction(e)} aria-label={`تفاعل ${e}`} className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-full text-2xl leading-none transition-transform duration-100 active:scale-125 active:bg-black/[0.04]">
+              <button key={e} type="button" onClick={() => sendReaction(e)} aria-label={`تفاعل ${e}`} className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-full text-2xl leading-none transition-transform duration-100 active:scale-125 hover:bg-black/[0.03]">
                 {e}
               </button>
             ))}

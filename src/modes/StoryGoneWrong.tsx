@@ -75,7 +75,7 @@ export function StoryGoneWrong({ state, round, view, me, them, act }: ModeProps)
           <p className="font-display text-lg font-extrabold">{myTurn ? `سطرُك يا ${me.name}` : `${them.name} يكتب الآن...`}</p>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <span className="text-[0.66rem] font-bold uppercase tracking-wider text-stone-800/45">{myTurn ? 'يجب أن تتضمن كلمة' : 'الكلمة الإلزامية'}</span>
-            <span className="rounded-xl px-3 py-1 font-display text-xl font-extrabold text-white shadow-lg" style={{ backgroundImage: 'linear-gradient(135deg, var(--accent-1, #f59e8b), var(--accent-2, #f3c969))' }}>{word}</span>
+            <span className="rounded-xl px-3 py-1 font-display text-xl font-extrabold text-stone-900 shadow-lg" style={{ backgroundImage: 'linear-gradient(135deg, var(--accent-1, #f59e8b), var(--accent-2, #f3c969))' }}>{word}</span>
           </div>
           {twist && <TwistBanner twist={twist} />}
           {myTurn ? (
@@ -111,7 +111,7 @@ export function StoryGoneWrong({ state, round, view, me, them, act }: ModeProps)
         {myVote === null ? (
           <p className="text-center text-xs leading-relaxed text-stone-800/45">اضغط على السطر الذي أفسد القصة بأجمل طريقة. لا يمكنك التصويت لنفسك.</p>
         ) : (
-          <div className="animate-pop rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-center text-sm font-semibold text-emerald-200">
+          <div className="animate-pop rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-center text-sm font-semibold text-emerald-700">
             تم تسجيل صوتك ✓ {theyVoted ? 'جاري الحسم...' : `بانتظار تصويت ${them.name}...`}
           </div>
         )}

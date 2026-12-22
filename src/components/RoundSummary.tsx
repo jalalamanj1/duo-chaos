@@ -39,7 +39,7 @@ export function RoundSummary({ state, round, view }: { state: RoomState; round: 
                 </p>
                 <p className="text-xs text-stone-800/45">المجموع: {p.score} نقطة</p>
               </div>
-              <span className={cn('animate-pop shrink-0 rounded-xl px-3 py-1.5 font-display text-xl font-extrabold tabular-nums', g > 0 ? 'bg-emerald-400/15 text-emerald-200' : 'bg-white/5 text-stone-800/35')}>+{g}</span>
+              <span className={cn('animate-pop shrink-0 rounded-xl px-3 py-1.5 font-display text-xl font-extrabold tabular-nums', g > 0 ? 'bg-emerald-400/15 text-emerald-700' : 'bg-white/5 text-stone-800/35')}>+{g}</span>
             </div>
           );
         })}

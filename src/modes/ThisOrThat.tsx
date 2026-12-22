@@ -56,7 +56,7 @@ export function ThisOrThat({ state, round, view, them, act }: ModeProps) {
               className={`rounded-2xl border p-4 transition-all ${picked ? 'border-black/[0.14] bg-white/90' : 'border-black/[0.05] bg-white/60 opacity-45'}`}
             >
               <div className="flex items-start gap-3">
-                <span className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${picked ? 'bg-black/[0.06] text-white' : 'bg-white/85 text-stone-800/40'}`}>
+                <span className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${picked ? 'bg-black/[0.06] text-stone-900' : 'bg-white/85 text-stone-800/40'}`}>
                   {k === 'a' ? 'أ' : 'ب'}
                 </span>
                 <div className="min-w-0 flex-1">
