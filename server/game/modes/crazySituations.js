@@ -1,10 +1,18 @@
-// CRAZY SITUATIONS — both players independently pick a reaction to an absurd scenario.
+// CRAZY SITUATIONS - both players independently pick a reaction to an absurd scenario.
 import { CONTENT } from '../../content/index.js';
 import { pickFresh, pickIndex } from '../helpers.js';
 
 const SCENARIOS_PER_ROUND = 2;
 const CHOOSE_MS = 22000;
 const REVEAL_MS = 9000;
+
+function normItem(item) {
+  if (!item) return { scenario: 'موقف غريب...', options: ['خيار 1', 'خيار 2'] };
+  return {
+    scenario: item.scenario || item.s || item.text || item.prompt || 'موقف غريب...',
+    options: item.options || item.o || item.choices || ['خيار 1', 'خيار 2'],
+  };
+}
 
 function startScenario(room, round, ctx) {
   round.data.sub = {};
@@ -32,10 +40,10 @@ export default {
   name: 'مواقف مجنونة',
   emoji: '🌀',
   tagline: 'ماذا ستفعل لو...؟',
-  description: 'سيناريوهات عبثية تسقط من السماء. تختاران سراً، ثم تكتشفان مدى تشابهكما.' ,
+  description: 'سيناريوهات عبثية وردود سريعة. اختارا بسرّية واكتشفا هل تفكيران بالطريقة نفسها.',
 
   create(room, round, ctx) {
-    round.data.items = pickFresh(room, 'crazySituations', CONTENT.crazySituations, SCENARIOS_PER_ROUND);
+    round.data.items = pickFresh(room, 'crazySituations', CONTENT.crazySituations, SCENARIOS_PER_ROUND).map(normItem);
     round.data.idx = 0;
     round.data.results = [];
     startScenario(room, round, ctx);
@@ -44,8 +52,7 @@ export default {
   action(room, round, pid, action, ctx) {
     const d = round.data;
     if (round.step === 'choose' && action.type === 'choose') {
-      const item = d.items[d.idx];
-      if (!item) return false;
+      const item = normItem(d.items[d.idx]);
       const count = item.options.length;
       if (!room.players.some((p) => p.pid === pid)) return false;
       if (d.sub[pid] !== undefined) return false;
@@ -66,7 +73,8 @@ export default {
         ctx.summary(room, round, agreed === 0 ? 'ولا موقف واحد اتفقتوا فيه.' : `اتفقتوا في ${agreed} من ${d.items.length} مواقف.`);
         return;
       }
-      const count = item.options.length;
+      const it = normItem(item);
+      const count = it.options.length;
       for (const p of room.players) {
         if (d.sub[p.pid] === undefined) d.sub[p.pid] = pickIndex(count);
       }
@@ -75,18 +83,18 @@ export default {
       d.idx += 1;
       if (d.idx >= d.items.length) {
         const agreed = d.results.filter(Boolean).length;
-        ctx.summary(room, round, `Same brain on ${agreed} of ${d.items.length} scenarios — ${agreed === 0 ? 'you two are built different 🧬' : agreed === 2 ? 'certified chaos twins 👯' : 'one shared braincell 🧠'}`);
+        ctx.summary(room, round, `تطابق تفكيركما في ${agreed} من ${d.items.length} مواقف ${agreed === 0 ? '— عقول مختلفة تماماً 🧬' : agreed === 2 ? '— توأم فوضى معتمد 👯' : '— خلية دماغ مشتركة واحدة 🧠'}`);
       } else {
         startScenario(room, round, ctx);
       }
     } else {
-      ctx.summary(room, round);
+      ctx.summary(room, round, 'انتهت جولة المواقف.');
     }
   },
 
   view(room, round, pid) {
     const d = round.data;
-    const item = d.items[Math.min(d.idx, d.items.length - 1)];
+    const item = normItem(d.items[Math.min(d.idx, d.items.length - 1)]);
     const base = {
       kind: 'crazySituations',
       step: round.step,

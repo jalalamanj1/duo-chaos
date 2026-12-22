@@ -20,7 +20,7 @@ export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
           </p>
         </div>
         <div className="space-y-2.5">
-          {(view.options as string[]).map((opt, i) => {
+          {((view.options || []) as string[]).map((opt, i) => {
             const isMine = myPick === i;
             return (
               <OptionCard
@@ -55,7 +55,7 @@ export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
         <h2 className="font-display text-[1.35rem] font-extrabold leading-snug text-balance">{view.question}</h2>
       </div>
       <div className="space-y-2.5">
-        {(view.options as string[]).map((opt, i) => {
+        {((view.options || []) as string[]).map((opt, i) => {
           const isDreamerPick = dreamerPick === i;
           const isReaderPick = readerPick === i;
           const stateStyle = isDreamerPick && isReaderPick ? 'correct' : isDreamerPick ? 'selected' : isReaderPick ? 'wrong' : 'dim';
@@ -80,7 +80,7 @@ export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
         tone={matched ? 'good' : 'neutral'}
         emoji={matched ? '🔮🧠' : '🌪️'}
         title={matched ? `${reader.name} قرأ عقل ${dreamer.name}!` : 'لم تُقرأ الأفكار هذه المرة'}
-        subtitle={matched ? `${reader.name} يحصل على +2` : `${reader.name} توقع "${(view.options as string[])[readerPick]}" — ${dreamer.name} يحصل على +1`}
+        subtitle={matched ? `${reader.name} يحصل على +2` : `${reader.name} توقع "${((view.options || []) as string[])[readerPick]}" — ${dreamer.name} يحصل على +1`}
       />
       <AutoBar endsAt={round.endsAt} startedAt={round.stepStartedAt} label={view.itemIndex + 1 >= view.totalItems ? 'ملخص الجولة' : 'الجولة التالية'} />
     </div>

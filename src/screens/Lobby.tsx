@@ -84,7 +84,7 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
-      <Backdrop colors={['#d7b36a', '#8fd3b6']} />
+      <Backdrop colors={['#ff7a59', '#6c8dff']} />
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pt-safe pb-safe">
         {!connected && (
           <div className="animate-slide-in fixed inset-x-0 top-0 z-50 bg-amber-200 px-4 py-2 text-center text-xs font-bold text-amber-950">

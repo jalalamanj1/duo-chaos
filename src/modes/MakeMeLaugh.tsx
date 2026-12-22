@@ -9,7 +9,7 @@ export function MakeMeLaugh({ state, round, view, me, them, act }: ModeProps) {
   const [text, setText] = useState('');
   const submitted = !!view.submitted?.[me.pid];
   const theySubmitted = !!view.submitted?.[them.pid];
-  const entries = view.entries as Record<string, string> | undefined;
+  const entries = (view.entries || []) as Record<string, string> | undefined;
   const votes = view.votes as Record<string, string> | undefined;
   const votesFor = view.votesFor as Record<string, number> | undefined;
   const myVote = view.myVote as string | undefined;

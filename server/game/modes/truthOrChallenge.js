@@ -92,8 +92,8 @@ export default {
         cur.kind = action.kind;
         cur.prompt =
           action.kind === 'truth'
-            ? pickFresh(room, 'toc:truths', CONTENT.truthOrChallenge.truths)
-            : pickFresh(room, 'toc:challenges', CONTENT.truthOrChallenge.challenges);
+            ? pickFresh(room, 'toc:truths', CONTENT.truthOrChallenge.truths || [])
+            : pickFresh(room, 'toc:challenges', CONTENT.truthOrChallenge.challenges || CONTENT.truthOrChallenge.dares || []);
         ctx.setStep(room, round, 'respond', action.kind === 'truth' ? TRUTH_MS : CHALLENGE_MS);
         return true;
       }

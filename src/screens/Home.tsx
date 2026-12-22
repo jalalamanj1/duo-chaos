@@ -85,17 +85,26 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
     if (err) setError(err);
   }
 
-  if (showSplash) {
+    if (showSplash) {
     return (
-      <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
-        <Backdrop colors={['#d7b36a', '#8fd3b6']} />
+      <div className="relative min-h-dvh overflow-hidden bg-[#fffaf5] text-stone-800">
+        <Backdrop colors={['#ff7a59', '#6c8dff']} />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <span className="absolute top-[14%] left-[10%] text-4xl animate-floaty">🎉</span>
+          <span className="absolute top-[18%] right-[12%] text-3xl animate-floaty [animation-delay:300ms]">⚡</span>
+          <span className="absolute bottom-[18%] left-[14%] text-3xl animate-floaty [animation-delay:700ms]">😂</span>
+          <span className="absolute bottom-[16%] right-[10%] text-4xl animate-floaty [animation-delay:500ms]">🎮</span>
+        </div>
         <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col items-center justify-center px-5 text-center">
           <div className="animate-rise">
-            <h1 className="font-display text-[4.8rem] font-extrabold leading-[0.88] tracking-tight">
+            <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/80 px-4 py-2 text-sm font-bold text-stone-700 shadow-sm">
+              <span>🎪</span><span>جاهزين للفوضى؟</span>
+            </div>
+            <h1 className="font-display text-[5rem] font-extrabold leading-[0.86] tracking-tight">
               <span className="block text-stone-800">ديو</span>
-              <span className="block bg-gradient-to-l from-[#d69a3a] via-[#e9c46a] to-[#7aa7e8] bg-clip-text pb-3 text-transparent">كايوس</span>
+              <span className="block bg-gradient-to-l from-[#ff7a59] via-[#ffcc4d] to-[#6c8dff] bg-clip-text pb-3 text-transparent">كايوس</span>
             </h1>
-            <p className="mt-3 text-[1rem] font-medium text-stone-500">هاتفان. فوضى واحدة.</p>
+            <p className="mt-3 text-[1.05rem] font-semibold text-stone-600">هاتفان. فوضى واحدة.</p>
           </div>
         </div>
       </div>
@@ -104,7 +113,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
-      <Backdrop colors={['#d7b36a', '#8fd3b6']} />
+      <Backdrop colors={['#ff7a59', '#6c8dff']} />
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pt-safe pb-safe">
         {!connected && (
           <div className="animate-slide-in fixed inset-x-0 top-0 z-50 bg-amber-200 px-4 py-2 text-center text-xs font-bold text-amber-950">
@@ -121,7 +130,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
               placeholder="اسمك المستعار"
               maxLength={16}
               autoComplete="nickname"
-              className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-base text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#d69a3a]/60"
+              className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-base text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#ff7a59]/60"
             />
             <div className="mt-4 flex items-center justify-between">
               <SectionLabel>اختر الأفاتار</SectionLabel>
@@ -138,7 +147,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
                     className={cn(
                       'relative aspect-square overflow-hidden rounded-2xl border transition-all duration-150 active:scale-95',
                       selected
-                        ? 'border-[#d69a3a] ring-2 ring-[#d69a3a]/70 ring-offset-2 ring-offset-white shadow-[0_6px_18px_rgba(214,154,58,0.22)] scale-[1.02]'
+                        ? 'border-[#ff7a59] ring-2 ring-[#ff7a59]/70 ring-offset-2 ring-offset-white shadow-[0_6px_18px_rgba(214,154,58,0.22)] scale-[1.02]'
                         : 'border-black/[0.08] bg-[#f7f4ef] hover:border-black/[0.16] hover:bg-white',
                     )}
                     aria-label={`اختر شخصية ${a}`}
@@ -153,7 +162,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
 
           <section className="space-y-3">
             {inviteCode && !joinOpen && (
-              <Card className="space-y-3 border-[#d7b36a]/30 bg-[#d7b36a]/[0.08]">
+              <Card className="space-y-3 border-[#ff7a59]/30 bg-[#ff7a59]/[0.08]">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-display text-lg font-extrabold">لديك دعوة للانضمام</p>
@@ -194,7 +203,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
                     autoCapitalize="characters"
                     autoCorrect="off"
                     spellCheck={false}
-                    className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#d69a3a]/60"
+                    className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#ff7a59]/60"
                   />
                 </div>
                 <Btn variant="primary" size="md" className="w-full" onClick={handleJoin} loading={busy === 'join'} disabled={busy !== null || code.trim().length !== 4}>

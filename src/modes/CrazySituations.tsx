@@ -16,7 +16,7 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
           <h2 className="mt-2 font-display text-[1.45rem] font-extrabold leading-snug text-balance">{view.situation}</h2>
         </div>
         <div className="space-y-2.5">
-          {(view.options as string[]).map((opt, i) => {
+          {((view.options || []) as string[]).map((opt, i) => {
             const isMine = myPick === i;
             return (
               <OptionCard
@@ -49,7 +49,7 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
         <h2 className="mt-2 font-display text-[1.35rem] font-extrabold leading-snug text-balance">{view.situation}</h2>
       </div>
       <div className="space-y-2.5">
-        {(view.options as string[]).map((opt, i) => {
+        {((view.options || []) as string[]).map((opt, i) => {
           const pickers = state.players.filter((p) => picks[p.pid] === i);
           const picked = pickers.length > 0;
           return (

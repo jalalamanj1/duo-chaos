@@ -11,7 +11,7 @@ export function Backdrop({ colors, className }: BackdropProps) {
   const [a, b] = colors;
   return (
     <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
-      <div className="absolute inset-0 bg-[#f6f3ee]" />
+      <div className="absolute inset-0 bg-[#fffaf5]" />
       <div
         className="absolute -top-28 -right-20 h-80 w-80 rounded-full blur-3xl animate-slow-float"
         style={{ background: `radial-gradient(circle at 30% 30%, ${a}, transparent 70%)`, opacity: 0.28 }}
@@ -53,8 +53,8 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(function Btn(
   const primaryStyle: CSSProperties | undefined =
     variant === 'primary'
       ? {
-          backgroundImage: 'linear-gradient(135deg, var(--accent-1, #d7b36a), var(--accent-2, #f0d79a))',
-          boxShadow: '0 10px 28px color-mix(in srgb, var(--accent-1, #d7b36a) 22%, transparent)',
+          backgroundImage: 'linear-gradient(135deg, var(--accent-1, #ff7a59), var(--accent-2, #ffcc4d))',
+          boxShadow: '0 12px 30px color-mix(in srgb, var(--accent-1, #ff7a59) 28%, transparent)',
           ...style,
         }
       : style;
@@ -183,7 +183,7 @@ export function TimerBar({ endsAt, startedAt, className, label = 'الوقت' }:
           {secs > 0 ? 'الوقت يمشي...' : 'انتهى الوقت'}
         </p>
       </div>
-      <div className={cn('shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-extrabold tabular-nums', danger ? 'bg-red-50 text-red-600' : warn ? 'bg-amber-50 text-amber-700' : 'bg-[#fbf3e3] text-[#a06a12]')}>
+      <div className={cn('shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-extrabold tabular-nums', danger ? 'bg-red-50 text-red-600' : warn ? 'bg-amber-50 text-amber-700' : 'bg-orange-50 text-orange-700')}>
         {secs > 0 ? `${secs}ث` : '0'}
       </div>
     </div>

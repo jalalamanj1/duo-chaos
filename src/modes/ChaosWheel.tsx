@@ -75,7 +75,7 @@ export function ChaosWheel({ state, round, view, me, act }: ModeProps) {
   const spinner = byPid(state, view.spinnerPid);
   const watcher = byPid(state, view.watcherPid);
   const isSpinner = view.myRole === 'spinner';
-  const segments = view.segments as WheelSegment[];
+  const segments = (view.segments || []) as WheelSegment[];
   const [rotation, setRotation] = useState(0);
   const [transition, setTransition] = useState('none');
   const [spinDone, setSpinDone] = useState(true);

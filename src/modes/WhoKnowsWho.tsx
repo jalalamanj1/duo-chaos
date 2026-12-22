@@ -20,7 +20,7 @@ export function WhoKnowsWho({ state, round, view, me, them, act }: ModeProps) {
           </p>
         </div>
         <div className="space-y-2.5">
-          {(view.options as string[]).map((opt, i) => {
+          {((view.options || []) as string[]).map((opt, i) => {
             const isMine = myPick === i;
             return (
               <OptionCard
@@ -56,7 +56,7 @@ export function WhoKnowsWho({ state, round, view, me, them, act }: ModeProps) {
         <h2 className="font-display text-[1.35rem] font-extrabold leading-snug text-balance">{view.question}</h2>
       </div>
       <div className="space-y-2.5">
-        {(view.options as string[]).map((opt, i) => {
+        {((view.options || []) as string[]).map((opt, i) => {
           const isSubject = subjectPick === i;
           const isPredictor = predictorPick === i;
           const stateStyle = isSubject && isPredictor ? 'correct' : isSubject ? 'selected' : isPredictor ? 'wrong' : 'dim';
@@ -81,7 +81,7 @@ export function WhoKnowsWho({ state, round, view, me, them, act }: ModeProps) {
         tone={matched ? 'good' : 'neutral'}
         emoji={matched ? '🔮✨' : '🌫️'}
         title={matched ? `${predictor.name} قرأ عقل ${subject.name}!` : `${subject.name} لغز جميل`}
-        subtitle={matched ? `${predictor.name} يحصل على +2` : `${predictor.name} خمن "${(view.options as string[])[predictorPick]}" — ${subject.name} يحصل على +1 لأنه غير متوقع`}
+        subtitle={matched ? `${predictor.name} يحصل على +2` : `${predictor.name} خمن "${((view.options || []) as string[])[predictorPick]}" — ${subject.name} يحصل على +1 لأنه غير متوقع`}
       />
       <AutoBar endsAt={round.endsAt} startedAt={round.stepStartedAt} label={view.itemIndex + 1 >= view.totalItems ? 'ملخص الجولة' : 'السؤال التالي'} />
     </div>
