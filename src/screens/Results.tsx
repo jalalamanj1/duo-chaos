@@ -172,7 +172,7 @@ export function Results({ state, connected, onLeave }: ResultsProps) {
                 <span>اللعبة</span>
                 {sorted.map((p) => (
                   <span key={p.pid} className="flex w-14 items-center justify-end gap-1">
-                    <span>{p.avatar}</span>
+                    <span className="inline-flex h-6 w-6 overflow-hidden rounded-full bg-[#f3efe8] align-middle">{/^[A-Za-z0-9_-]+$/.test(p.avatar) ? <img src={`/avatars/${p.avatar}.webp`} alt="" className="h-full w-full object-cover" /> : p.avatar}</span>
                     <span className="max-w-[52px] truncate">{p.name}</span>
                   </span>
                 ))}

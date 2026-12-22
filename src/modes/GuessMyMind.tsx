@@ -1,5 +1,5 @@
 import { AutoBar, OptionCard, ResultBanner, WaitingDots } from '../components/ui';
-import { Dots, PickerChips, type ModeProps } from './shared';
+import { MiniAvatar, Dots, PickerChips, type ModeProps } from './shared';
 
 export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
   const dreamer = state.players.find((p) => p.pid === view.dreamerPid)!;
@@ -68,8 +68,8 @@ export function GuessMyMind({ state, round, view, them, act }: ModeProps) {
               disabled
               footer={
                 <div className="flex items-center gap-1">
-                  {isDreamerPick && <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold">{dreamer.avatar} اختياره</span>}
-                  {isReaderPick && <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold">{reader.avatar} توقعه</span>}
+                  {isDreamerPick && <span className="inline-flex items-center gap-1 rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold"><MiniAvatar avatar={dreamer.avatar} className="h-4 w-4" /> اختياره</span>}
+                  {isReaderPick && <span className="inline-flex items-center gap-1 rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold"><MiniAvatar avatar={reader.avatar} className="h-4 w-4" /> توقعه</span>}
                 </div>
               }
             />

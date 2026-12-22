@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AutoBar, Btn, Chip, ResultBanner, WaitingDots } from '../components/ui';
 import { cn } from '../lib/utils';
-import { EntryCard, PromptCard, byPid, type ModeProps } from './shared';
+import { MiniAvatar, EntryCard, PromptCard, byPid, type ModeProps } from './shared';
 
 const MAX = 500;
 
@@ -105,7 +105,7 @@ export function MakeMeLaugh({ state, round, view, me, them, act }: ModeProps) {
                 }`}
               >
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="text-xl leading-none">{p.avatar}</span>
+                  <MiniAvatar avatar={p.avatar} className="h-7 w-7" />
                   <span className="font-display font-bold">{p.name}</span>
                   {mine && <span className="text-[0.65rem] font-semibold text-stone-800/35">أنت</span>}
                   {picked && <span className="ms-auto text-sm">✅</span>}
@@ -153,7 +153,7 @@ export function MakeMeLaugh({ state, round, view, me, them, act }: ModeProps) {
             <div key={p.pid} className={cn('rounded-2xl border p-3.5', won ? 'border-amber-300/40 bg-amber-300/[0.08]' : 'border-black/[0.08] bg-white/75')}>
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xl leading-none">{p.avatar}</span>
+                  <MiniAvatar avatar={p.avatar} className="h-7 w-7" />
                   <span className="font-display font-bold">{p.name}</span>
                   {p.pid === me.pid && <span className="text-[0.65rem] text-stone-800/35">أنت</span>}
                 </div>

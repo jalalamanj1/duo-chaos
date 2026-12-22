@@ -33,7 +33,7 @@ export function Dots({ total, current }: { total: number; current: number }) {
   );
 }
 
-function MiniAvatar({ avatar, className }: { avatar: string; className?: string }) {
+export function MiniAvatar({ avatar, className }: { avatar: string; className?: string }) {
   const isImg = !isEmojiAvatar(avatar);
   return (
     <span className={cn('inline-flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#f3efe8]', className)}>

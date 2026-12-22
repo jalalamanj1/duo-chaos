@@ -1,5 +1,5 @@
 import { AutoBar, OptionCard, ResultBanner, WaitingDots } from '../components/ui';
-import { Dots, type ModeProps } from './shared';
+import { MiniAvatar, Dots, type ModeProps } from './shared';
 import { cn } from '../lib/utils';
 
 export function CrazySituations({ state, round, view, them, act }: ModeProps) {
@@ -64,7 +64,7 @@ export function CrazySituations({ state, round, view, them, act }: ModeProps) {
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {pickers.map((p) => (
                         <span key={p.pid} className="inline-flex items-center gap-1 rounded-full bg-black/[0.04] px-2 py-0.5 text-[0.7rem] font-semibold">
-                          <span>{p.avatar}</span>{p.name}
+                          <MiniAvatar avatar={p.avatar} className="h-4 w-4" />{p.name}
                         </span>
                       ))}
                     </div>

@@ -1,5 +1,5 @@
 import { AutoBar, OptionCard, ResultBanner, WaitingDots } from '../components/ui';
-import { Dots, PickerChips, type ModeProps } from './shared';
+import { MiniAvatar, Dots, PickerChips, type ModeProps } from './shared';
 
 export function WhoKnowsWho({ state, round, view, me, them, act }: ModeProps) {
   const subject = state.players.find((p) => p.pid === view.subjectPid)!;
@@ -69,8 +69,8 @@ export function WhoKnowsWho({ state, round, view, me, them, act }: ModeProps) {
               disabled
               footer={
                 <div className="flex items-center gap-1">
-                  {isSubject && <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold">{subject.avatar} الحقيقة</span>}
-                  {isPredictor && <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold">{predictor.avatar} التوقع</span>}
+                  {isSubject && <span className="inline-flex items-center gap-1 rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold"><MiniAvatar avatar={subject.avatar} className="h-4 w-4" /> الحقيقة</span>}
+                  {isPredictor && <span className="inline-flex items-center gap-1 rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[0.6rem] font-bold"><MiniAvatar avatar={predictor.avatar} className="h-4 w-4" /> التوقع</span>}
                 </div>
               }
             />
