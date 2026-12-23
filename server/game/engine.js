@@ -89,7 +89,7 @@ function makePlayer(pid, name, avatar, socketId) {
     pid,
     name: sanitizeName(name),
     avatar: normAvatar(avatar),
-    ready: false,
+    ready: true,
     connected: true,
     score: 0,
     socketId: socketId || null,

@@ -221,7 +221,6 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
 
         </main>
 
-        <footer className="mt-auto pt-8 pb-2 text-center text-[0.7rem] text-stone-800/25">صُممت للجلسات القصيرة والضحك السريع.</footer>
       </div>
     </div>
   );

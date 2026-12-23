@@ -1,9 +1,8 @@
-import { useMemo, useState } from 'react';
-import { QRCodeSVG } from 'qrcode.react';
+import { useState } from 'react';
 import { emitAck } from '../lib/socket';
 import { cn } from '../lib/utils';
 import type { RoomState } from '../types';
-import { Avatar, Backdrop, Btn, Card, EmptySeat, ErrorNote, SectionLabel } from '../components/ui';
+import { Avatar, Backdrop, Btn, Card, ErrorNote, SectionLabel } from '../components/ui';
 
 interface LobbyProps {
   state: RoomState;
@@ -11,31 +10,21 @@ interface LobbyProps {
   onLeave: () => void;
 }
 
-export function Lobby({ state, connected, onLeave }: LobbyProps) {
-  const [busy, setBusy] = useState<string | null>(null);
+export function Lobby({ state, connected }: LobbyProps) {
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState<'code' | 'link' | null>(null);
-  const [showQr, setShowQr] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const me = state.players.find((p) => p.pid === state.you) || null;
-  const other = state.players.find((p) => p.pid !== state.you) || null;
   const isHost = state.hostPid === state.you;
   const everyoneReady = state.players.length === 2 && state.players.every((p) => p.ready);
   const canStart = isHost && everyoneReady;
 
-  const inviteUrl = useMemo(() => {
-    const url = new URL(window.location.href);
-    url.search = '';
-    url.searchParams.set('room', state.code);
-    return url.toString();
-  }, [state.code]);
-
-  async function copy(text: string, kind: 'code' | 'link') {
+  async function copyCode() {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(state.code);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = state.code;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -43,47 +32,24 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
       document.execCommand('copy');
       document.body.removeChild(ta);
     }
-    setCopied(kind);
-    window.setTimeout(() => setCopied((k) => (k === kind ? null : k)), 1600);
-  }
-
-  async function share() {
-    const data = { title: 'ديو كايوس', text: `انضم إلي في ديو كايوس! الرمز: ${state.code}`, url: inviteUrl };
-    if (navigator.share) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch {
-        /* user cancelled or unsupported */
-      }
-    }
-    await copy(inviteUrl, 'link');
-  }
-
-  async function toggleReady() {
-    if (!me || busy) return;
-    setBusy('ready');
-    setError(null);
-    const res = await emitAck('player:ready', { ready: !me.ready });
-    setBusy(null);
-    if (!res.ok) setError(res.error);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1400);
   }
 
   async function start() {
     if (!canStart || busy) return;
-    setBusy('start');
+    setBusy(true);
     setError(null);
     const res = await emitAck('game:start');
-    setBusy(null);
+    setBusy(false);
     if (!res.ok) setError(res.error);
   }
 
-  function leave() {
-    if (window.confirm('مغادرة الغرفة؟')) onLeave();
-  }
+  const slot1 = state.players[0] || null;
+  const slot2 = state.players[1] || null;
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
+    <div className="relative min-h-dvh overflow-hidden bg-[#f7f7f8] text-stone-800">
       <Backdrop colors={['#2f6fed', '#2f6fed']} />
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pt-safe pb-safe">
         {!connected && (
@@ -92,77 +58,51 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
           </div>
         )}
 
-        <div className="flex items-center justify-between py-4">
-          <button type="button" onClick={leave} className="rounded-xl px-2 py-1 text-sm font-semibold text-stone-800/55 transition hover:text-stone-800">خروج</button>
-        </div>
+        <main className="flex flex-1 flex-col justify-center gap-5 py-8">
+          <div className="text-center">
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-stone-400">الغرفة</p>
+            <h1 className="mt-2 font-display text-2xl font-extrabold text-stone-900">بانتظار اللاعب الثاني</h1>
+          </div>
 
-
-
-        <main className="mt-6 space-y-4">
-          <Card className="space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <SectionLabel>رمز الغرفة</SectionLabel>
-                <p className="mt-2 font-display text-[2.4rem] font-extrabold tracking-[0.22em] text-stone-800" dir="ltr">{state.code}</p>
-              </div>
-              <button type="button" onClick={() => setShowQr((v) => !v)} className="rounded-2xl border border-black/[0.08] bg-white/80 px-3 py-2 text-xs font-semibold text-stone-800/70 hover:bg-white/92">
-                {showQr ? 'إخفاء QR' : 'عرض QR'}
-              </button>
-            </div>
-
-            {showQr && (
-              <div className="animate-pop flex justify-center rounded-2xl bg-white p-4">
-                <QRCodeSVG value={inviteUrl} size={170} bgColor="#ffffff" fgColor="#1a1d24" level="M" includeMargin={false} />
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-2">
-              <Btn variant="secondary" size="md" onClick={() => copy(state.code, 'code')}>{copied === 'code' ? 'تم النسخ ✓' : 'نسخ الرمز'}</Btn>
-              <Btn variant="secondary" size="md" onClick={share}>مشاركة الرابط</Btn>
-            </div>
-            <button type="button" onClick={() => copy(inviteUrl, 'link')} className="w-full text-center text-xs font-semibold text-stone-500 underline decoration-stone-300 underline-offset-4">
-              {copied === 'link' ? 'تم نسخ الرابط ✓' : 'نسخ رابط الدعوة'}
-            </button>
-          </Card>
-
-          <section className="space-y-2.5">
+          <section className="space-y-3">
             <SectionLabel>اللاعبان</SectionLabel>
-            {state.players.map((p) => {
-              const isMe = p.pid === state.you;
-              return (
-                <div key={p.pid} className={cn('flex items-center gap-3 rounded-2xl border p-3', isMe ? 'border-black/[0.10] bg-white/90' : 'border-black/[0.08] bg-white/75')}>
-                  <Avatar emoji={p.avatar} size="lg" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <p className="truncate font-display text-base font-extrabold">{p.name}</p>
-                      {p.pid === state.hostPid && <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[0.6rem] font-bold text-amber-700">المضيف</span>}
-                      {isMe && <span className="rounded-md bg-black/[0.04] px-1.5 py-0.5 text-[0.6rem] font-bold text-stone-800/60">أنت</span>}
+            <div className="grid grid-cols-2 gap-3">
+              {[slot1, slot2].map((p, i) => (
+                p ? (
+                  <div key={p.pid} className={cn('flex flex-col items-center gap-2 rounded-3xl border bg-white p-4 text-center', p.pid === state.you ? 'border-[#2f6fed]/25' : 'border-black/[0.08]')}>
+                    <Avatar emoji={p.avatar} size="lg" />
+                    <div className="min-w-0 w-full">
+                      <p className="truncate font-display text-sm font-extrabold text-stone-900">{p.name}</p>
+                      <p className="mt-1 text-[0.7rem] font-semibold text-emerald-700">جاهز</p>
                     </div>
-                    <p className={cn('mt-0.5 text-xs font-semibold', p.ready ? 'text-emerald-700' : 'text-stone-800/40')}>{p.ready ? 'جاهز للبدء' : 'لم يجهز بعد'}</p>
                   </div>
-                  <span className={cn('flex h-9 w-9 items-center justify-center rounded-xl text-base', p.ready ? 'bg-emerald-50 text-emerald-700' : 'bg-white/80 text-stone-400')}>{p.ready ? '✓' : '•'}</span>
-                </div>
-              );
-            })}
-            {!other && <EmptySeat label="بانتظار صديقك..." />}
+                ) : (
+                  <div key={i} className="flex min-h-[132px] flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-black/[0.12] bg-white/60 p-4 text-center">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-dashed border-black/[0.12] bg-white text-lg text-stone-300">+</div>
+                    <p className="text-sm font-semibold text-stone-400">مكان فارغ</p>
+                  </div>
+                )
+              ))}
+            </div>
           </section>
 
+          <Card className="space-y-3">
+            <div className="text-center">
+              <SectionLabel>رمز الغرفة</SectionLabel>
+              <p className="mt-2 font-display text-[2.4rem] font-extrabold tracking-[0.22em] text-stone-900" dir="ltr">{state.code}</p>
+            </div>
+            <Btn variant="secondary" size="md" className="w-full" onClick={copyCode}>{copied ? 'تم النسخ ✓' : 'نسخ الرمز'}</Btn>
+          </Card>
 
-
-
-
-          <div className="space-y-2.5 pb-2 pt-1">
+          <div className="space-y-2.5 pt-1">
             <ErrorNote>{error}</ErrorNote>
-            <Btn variant={me?.ready ? 'secondary' : 'primary'} size="lg" className="w-full" onClick={toggleReady} loading={busy === 'ready'} disabled={!me || busy !== null}>
-              {me?.ready ? 'إلغاء الجاهزية' : 'أنا جاهز 🔥'}
-            </Btn>
             {isHost ? (
-              <Btn variant={canStart ? 'primary' : 'soft'} size="lg" className="w-full" onClick={start} loading={busy === 'start'} disabled={!canStart || busy !== null}>
-                {busy === 'start' ? 'جارٍ البدء...' : everyoneReady ? 'ابدأ الفوضى 🚀' : 'بانتظار جاهزية اللاعبَين'}
+              <Btn variant={canStart ? 'primary' : 'soft'} size="lg" className="w-full" onClick={start} loading={busy} disabled={!canStart || busy}>
+                {busy ? 'جارٍ البدء...' : 'ابدأ اللعبة'}
               </Btn>
             ) : (
-              <div className="rounded-2xl border border-black/[0.08] bg-white/75 px-4 py-3.5 text-center text-sm text-stone-800/55">
-                {everyoneReady ? <span className="animate-pulse-soft font-semibold text-stone-800/80">المضيف سيبدأ اللعبة الآن...</span> : 'عندما يصبح اللاعبان جاهزين، سيبدأ المضيف الجولة.'}
+              <div className="rounded-2xl border border-black/[0.08] bg-white/80 px-4 py-3.5 text-center text-sm text-stone-500">
+                {everyoneReady ? <span className="animate-pulse-soft font-semibold text-stone-800">بانتظار المضيف ليبدأ اللعبة...</span> : 'بانتظار انضمام اللاعب الثاني...'}
               </div>
             )}
           </div>
