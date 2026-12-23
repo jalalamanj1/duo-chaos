@@ -92,7 +92,8 @@ export default function App() {
     return hadRoom ? null : loadSession() ? null : null;
   });
 
-  const sessionRef = useRef<{ code: string } | null>(readRoomFromUrl() ? null : loadSession());
+  const sessionRef = useRef<{ code: string } | null>(null);
+  useEffect(() => { try { sessionStorage.removeItem(SESSION_KEY); } catch {} }, []);
   const stateRef = useRef<RoomState | null>(null);
   stateRef.current = state;
   const profileRef = useRef(profile);
