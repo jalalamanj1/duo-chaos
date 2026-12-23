@@ -4,10 +4,10 @@ import { CONTENT } from '../../content/index.js';
 import { pickFresh, cleanText, otherPid } from '../helpers.js';
 
 const TURNS_PER_ROUND = 2;
-const CHOOSE_MS = 7000;
-const TRUTH_MS = 7000;
-const CHALLENGE_MS = 7000;
-const JUDGE_MS = 7000;
+const CHOOSE_MS = 15000;
+const TRUTH_MS = 15000;
+const CHALLENGE_MS = 15000;
+const JUDGE_MS = 15000;
 const RESULT_MS = 3000;
 const RATINGS = { 0: '🙄', 1: '😂', 2: '🔥' };
 

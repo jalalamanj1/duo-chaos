@@ -3,7 +3,7 @@ import { CONTENT } from '../../content/index.js';
 import { pickFresh, pickIndex } from '../helpers.js';
 
 const SCENARIOS_PER_ROUND = 2;
-const CHOOSE_MS = 7000;
+const CHOOSE_MS = 15000;
 const REVEAL_MS = 3000;
 
 function normItem(item) {

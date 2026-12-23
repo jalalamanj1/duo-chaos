@@ -2,9 +2,9 @@
 import { CONTENT } from '../../content/index.js';
 import { pickFresh, cleanText } from '../helpers.js';
 
-const PERFORM_MS = 7000;
+const PERFORM_MS = 15000;
 const REVEAL_MS = 3000;
-const VOTE_MS = 7000;
+const VOTE_MS = 15000;
 const RESULT_MS = 3000;
 const SILENCE_LINE = '(stood in silence… 🦗)';
 
