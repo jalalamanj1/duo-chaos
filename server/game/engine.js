@@ -513,7 +513,7 @@ export function serialize(room, pid) {
       ? {
           index: room.match.index,
           total: room.match.order.length,
-          order: room.match.order.map((id) => ({
+          order: room.match.order.filter((id)=>MODES[id]).map((id) => ({
             id,
             name: MODES[id].name,
             emoji: MODES[id].emoji,
