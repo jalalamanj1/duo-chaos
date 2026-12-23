@@ -2,10 +2,10 @@
 import { CONTENT } from '../../content/index.js';
 import { pickFresh, cleanText } from '../helpers.js';
 
-const PERFORM_MS = 75000;
-const REVEAL_MS = 6000;
-const VOTE_MS = 30000;
-const RESULT_MS = 10000;
+const PERFORM_MS = 7000;
+const REVEAL_MS = 3000;
+const VOTE_MS = 7000;
+const RESULT_MS = 3000;
 const SILENCE_LINE = '(stood in silence… 🦗)';
 
 function bothSubmitted(room, d) {
@@ -63,7 +63,7 @@ export default {
     if (round.step === 'perform' && action.type === 'submit') {
       if (!room.players.some((p) => p.pid === pid)) return false;
       if (typeof d.sub[pid] === 'string') return false;
-      const text = cleanText(action.text, 500);
+      const text = cleanText(action.text, 40);
       if (!text) return false;
       d.sub[pid] = text;
       if (bothSubmitted(room, d)) reveal(room, round, ctx);

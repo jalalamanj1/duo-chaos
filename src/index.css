@@ -6,17 +6,17 @@
   --font-display: "Cairo", system-ui, sans-serif;
   --font-body: "Cairo", system-ui, sans-serif;
 
-  --color-ink: #fffaf5;
+  --color-ink: #f7f7f8;
   --color-ink-2: #ffffff;
-  --color-ink-3: #fff3e8;
-  --color-cream: #2a2233;
-  --color-muted: #6f6578;
-  --color-hot: #ff7a59;
-  --color-lime: #43c59e;
-  --color-sunny: #ffcc4d;
+  --color-ink-3: #f2f2f3;
+  --color-cream: #1f2937;
+  --color-muted: #6b7280;
+  --color-hot: #2f6fed;
+  --color-lime: #2f9e7a;
+  --color-sunny: #f0c36a;
   --color-electric: #6c8dff;
-  --color-coral: #ff8fb1;
-  --color-danger: #e85d75;
+  --color-coral: #e39a8c;
+  --color-danger: #dc6b6b;
 }
 
 @layer base {
@@ -42,12 +42,8 @@
   body {
     margin: 0;
     font-family: var(--font-body);
-    color: var(--color-cream);
-    background:
-      radial-gradient(900px 700px at 10% -10%, rgba(255, 122, 89, 0.16), transparent 55%),
-      radial-gradient(900px 700px at 100% 0%, rgba(108, 141, 255, 0.14), transparent 50%),
-      radial-gradient(700px 500px at 50% 100%, rgba(67, 197, 158, 0.12), transparent 55%),
-      #fffaf5;
+    color: #1f2937;
+    background: #f7f7f8;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

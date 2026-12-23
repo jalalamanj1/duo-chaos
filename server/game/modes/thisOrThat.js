@@ -3,8 +3,8 @@ import { CONTENT } from '../../content/index.js';
 import { pickFresh } from '../helpers.js';
 
 const ITEMS_PER_ROUND = 5;
-const CHOOSE_MS = 12000;
-const REVEAL_MS = 4500;
+const CHOOSE_MS = 7000;
+const REVEAL_MS = 3000;
 
 function startItem(room, round, ctx) {
   round.data.sub = {};

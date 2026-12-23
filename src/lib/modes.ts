@@ -87,7 +87,15 @@ export function isEmojiAvatar(value: string): boolean {
   return !/^[A-Za-z0-9_-]+$/.test(value);
 }
 
-export const REACTIONS = ['😂', '😭', '🤯', '❤️', '🙄', '🔥'];
+export type ReactionKind = 'laugh' | 'cry' | 'wow' | 'love' | 'confused' | 'fire';
+export const REACTIONS: { id: string; kind: ReactionKind; label: string }[] = [
+  { id: '😂', kind: 'laugh', label: 'ضحك' },
+  { id: '😭', kind: 'cry', label: 'بكاء' },
+  { id: '🤯', kind: 'wow', label: 'مذهول' },
+  { id: '❤️', kind: 'love', label: 'حب' },
+  { id: '🙄', kind: 'confused', label: 'مستغرب' },
+  { id: '🔥', kind: 'fire', label: 'نار' },
+];
 
 export function accentOf(modeId: string): [string, string] {
   return MODE_META[modeId]?.accent ?? ['#d7b36a', '#8fd3b6'];

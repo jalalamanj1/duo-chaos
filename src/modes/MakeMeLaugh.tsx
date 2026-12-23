@@ -3,7 +3,7 @@ import { AutoBar, Btn, Chip, ResultBanner, WaitingDots } from '../components/ui'
 import { cn } from '../lib/utils';
 import { MiniAvatar, EntryCard, PromptCard, byPid, type ModeProps } from './shared';
 
-const MAX = 500;
+const MAX = 40;
 
 export function MakeMeLaugh({ state, round, view, me, them, act }: ModeProps) {
   const [text, setText] = useState('');
@@ -24,16 +24,16 @@ export function MakeMeLaugh({ state, round, view, me, them, act }: ModeProps) {
 
         {!submitted ? (
           <div className="space-y-3">
-            <div>
-              <textarea
+                        <div>
+              <input
                 value={text}
                 onChange={(e) => setText(e.target.value.slice(0, MAX))}
-                rows={4}
-                placeholder="نفّذها بصوت عالٍ على مكالمة، ثم اكتب ما قلته هنا..."
-                className="w-full resize-none rounded-2xl border border-black/[0.08] bg-black/[0.04] px-4 py-3.5 text-base leading-relaxed text-stone-800 outline-none placeholder:text-stone-400 focus:border-[var(--accent-1)]"
+                maxLength={MAX}
+                placeholder="كلمة أو كلمتين مضحكة..."
+                className="w-full rounded-2xl border border-black/[0.08] bg-black/[0.04] px-4 py-3.5 text-base text-stone-800 outline-none placeholder:text-stone-400 focus:border-[var(--accent-1)]"
               />
               <div className="mt-1.5 flex items-center justify-between px-1 text-[0.7rem] text-stone-800/35">
-                <span>أدِّها مباشرة، ثم ثبّت النص 🎤</span>
+                <span>إجابة قصيرة (كلمة أو كلمتين)</span>
                 <span className="tabular-nums">{text.length}/{MAX}</span>
               </div>
             </div>

@@ -4,11 +4,11 @@ import { CONTENT } from '../../content/index.js';
 import { pickFresh, cleanText, otherPid } from '../helpers.js';
 
 const TURNS_PER_ROUND = 2;
-const CHOOSE_MS = 20000;
-const TRUTH_MS = 50000;
-const CHALLENGE_MS = 65000;
-const JUDGE_MS = 30000;
-const RESULT_MS = 9000;
+const CHOOSE_MS = 7000;
+const TRUTH_MS = 7000;
+const CHALLENGE_MS = 7000;
+const JUDGE_MS = 7000;
+const RESULT_MS = 3000;
 const RATINGS = { 0: '🙄', 1: '😂', 2: '🔥' };
 
 function startTurn(room, round, ctx) {
@@ -105,7 +105,7 @@ export default {
 
     if (round.step === 'respond' && cur.performerPid === pid) {
       if (action.type === 'submit') {
-        let text = cleanText(action.text, 500);
+        let text = cleanText(action.text, 60);
         // A challenge can be claimed with no explanation — a truth needs actual words.
         if (!text && cur.kind === 'challenge') text = '✅ Challenge accepted and destroyed!';
         if (!text) return false;

@@ -3,8 +3,8 @@ import { CONTENT } from '../../content/index.js';
 import { pickFresh, pickIndex, fillName, otherPid } from '../helpers.js';
 
 const QUESTIONS_PER_ROUND = 2;
-const ANSWER_MS = 30000;
-const REVEAL_MS = 9500;
+const ANSWER_MS = 7000;
+const REVEAL_MS = 3000;
 
 function startQuestion(room, round, ctx) {
   const d = round.data;

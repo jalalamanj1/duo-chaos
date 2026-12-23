@@ -3,8 +3,8 @@ import { CONTENT } from '../../content/index.js';
 import { pickFresh, pickIndex } from '../helpers.js';
 
 const SCENARIOS_PER_ROUND = 2;
-const CHOOSE_MS = 22000;
-const REVEAL_MS = 9000;
+const CHOOSE_MS = 7000;
+const REVEAL_MS = 3000;
 
 function normItem(item) {
   if (!item) return { scenario: 'موقف غريب...', options: ['خيار 1', 'خيار 2'] };

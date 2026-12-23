@@ -7,20 +7,10 @@ interface BackdropProps {
   className?: string;
 }
 
-export function Backdrop({ colors, className }: BackdropProps) {
-  const [a, b] = colors;
+export function Backdrop({ className }: BackdropProps) {
   return (
     <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
-      <div className="absolute inset-0 bg-[#fffaf5]" />
-      <div
-        className="absolute -top-28 -right-20 h-80 w-80 rounded-full blur-3xl animate-slow-float"
-        style={{ background: `radial-gradient(circle at 30% 30%, ${a}, transparent 70%)`, opacity: 0.28 }}
-      />
-      <div
-        className="absolute -bottom-24 -left-20 h-96 w-96 rounded-full blur-3xl animate-slow-float-alt"
-        style={{ background: `radial-gradient(circle at 30% 30%, ${b}, transparent 72%)`, opacity: 0.22 }}
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.75),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[#f7f7f8]" />
     </div>
   );
 }
@@ -39,7 +29,7 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(function Btn(
     'relative inline-flex touch-manipulation select-none items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-display font-bold tracking-[0.01em] transition-all duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-45';
   const variants: Record<string, string> = {
     primary:
-      'text-[#14161c] shadow-[0_10px_30px_rgba(0,0,0,0.2)] hover:brightness-105',
+      'text-white shadow-[0_6px_18px_rgba(0,0,0,0.08)] hover:brightness-95',
     secondary: 'border border-black/[0.10] bg-white/80 text-stone-800 hover:bg-white/92',
     soft: 'border border-black/[0.08] bg-white/75 text-stone-800/90 hover:bg-white/90',
     ghost: 'bg-transparent text-stone-800/60 hover:bg-white/80 hover:text-stone-800',
@@ -53,8 +43,9 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(function Btn(
   const primaryStyle: CSSProperties | undefined =
     variant === 'primary'
       ? {
-          backgroundImage: 'linear-gradient(135deg, var(--accent-1, #ff7a59), var(--accent-2, #ffcc4d))',
-          boxShadow: '0 12px 30px color-mix(in srgb, var(--accent-1, #ff7a59) 28%, transparent)',
+          backgroundColor: 'var(--accent-1, #2f6fed)',
+          color: '#ffffff',
+          boxShadow: '0 6px 18px rgba(47,111,237,0.18)',
           ...style,
         }
       : style;

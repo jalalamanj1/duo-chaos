@@ -89,30 +89,39 @@ export function TruthOrChallenge({ state, round, view, me, act }: ModeProps) {
         <PromptCard label={kind === 'truth' ? 'حقيقة' : 'تحدٍ'}>{view.prompt}</PromptCard>
         {isPerformer ? (
           <>
-            <div className="rounded-3xl border border-black/[0.08] bg-white/75 p-3">
-              <textarea
-                value={draft}
-                onChange={(e) => setDraft(e.target.value.slice(0, MAX_LEN))}
-                rows={kind === 'truth' ? 4 : 3}
-                placeholder={kind === 'truth' ? 'اكتب إجابتك بصراحة...' : 'اكتب ما حدث بعد التنفيذ (أو اتركها فارغة واضغط تم).'}
-                className="w-full resize-none rounded-2xl border border-black/[0.08] bg-black/[0.04] px-3.5 py-3 text-[0.98rem] leading-relaxed text-stone-800 placeholder:text-stone-400 focus:border-black/[0.18] focus:outline-none"
-              />
-              <div className="mt-1 px-1 text-left text-[0.7rem] tabular-nums text-stone-800/40" dir="ltr">{draft.length}/{MAX_LEN}</div>
-            </div>
+            {kind === 'truth' ? (
+              <div className="rounded-3xl border border-black/[0.08] bg-white/75 p-3">
+                <input
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value.slice(0, MAX_LEN))}
+                  maxLength={MAX_LEN}
+                  placeholder="كلمة أو كلمتين..."
+                  className="w-full rounded-2xl border border-black/[0.08] bg-black/[0.04] px-3.5 py-3 text-[1rem] text-stone-800 placeholder:text-stone-400 focus:border-black/[0.18] focus:outline-none"
+                />
+                <div className="mt-1 px-1 text-left text-[0.7rem] tabular-nums text-stone-800/40" dir="ltr">{draft.length}/{MAX_LEN}</div>
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm font-semibold text-amber-800">
+                نفّذ التحدي بسرعة، ثم اضغط &quot;تم&quot;. لا يحتاج كتابة.
+              </div>
+            )}
             <Btn
               variant="primary"
               size="lg"
               className="w-full"
               disabled={kind === 'truth' && !draft.trim()}
-              onClick={() => act({ type: 'submit', text: kind === 'truth' ? draft.trim() : draft.trim() || '✅ تم تنفيذ التحدي!' })}
+              onClick={() => act({ type: 'submit', text: kind === 'truth' ? draft.trim() : 'تم ✅' })}
             >
-              {kind === 'truth' ? 'إرسال الإجابة' : 'تم ✅ — بانتظار التقييم'}
+              {kind === 'truth' ? 'إرسال الإجابة' : 'تم ✅'}
             </Btn>
-            <Btn variant="ghost" size="sm" className="w-full" onClick={() => act({ type: 'skip' })}>تخطي 🙈</Btn>
+            <Btn variant="ghost" size="sm" className="w-full" onClick={() => act({ type: 'skip' })}>تخطي ↩️</Btn>
           </>
         ) : (
-          <div className="rounded-3xl border border-dashed border-black/[0.10] bg-white/60 px-4 py-8">
-            <WaitingDots text={`${performer.name} ينفّذ ${kind === 'truth' ? 'الحقيقة' : 'التحدي'} الآن...`} />
+          <div className="space-y-3">
+            <div className="rounded-3xl border border-black/[0.08] bg-white/70 p-5 text-center">
+              <p className="text-sm font-medium text-stone-600">{performer.name} يجهّز الرد...</p>
+            </div>
+            <WaitingDots text={`بانتظار ${performer.name}...`} />
           </div>
         )}
       </div>

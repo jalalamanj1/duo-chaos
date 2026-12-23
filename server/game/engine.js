@@ -459,7 +459,7 @@ const ctx = {
   /** Jump to the generic round-summary screen; the engine advances after the delay. */
   summary(room, round, note = null) {
     if (note) round.data.summaryNote = note;
-    ctx.setStep(room, round, 'summary', 8000);
+    ctx.setStep(room, round, 'summary', 3000);
   },
 
   finishRound(room) {
