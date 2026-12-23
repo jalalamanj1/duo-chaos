@@ -159,6 +159,32 @@ function decide(s, pid) {
       if (v.step === 'respond' && v.myRole === 'performer') push({ type: 'submit', text: 'Simulated answer with style.' });
       if (v.step === 'judge' && v.myRole === 'judge' && v.myRating === null) push({ type: 'rate', rating: 2 });
       break;
+    case 'thisOrThat':
+      if (v.step === 'choose' && v.myChoice === null) push({ type: 'choose', choice: 'a' });
+      break;
+    case 'crazySituations':
+      if (v.step === 'choose' && v.myPick === null) push({ type: 'choose', pick: 1 });
+      break;
+    case 'whoKnowsWho':
+      if (v.step === 'answer' && v.myPick === null) push({ type: 'answer', pick: 2 });
+      break;
+    case 'guessMyMind':
+      if (v.step === 'choose' && v.myPick === null) push({ type: 'choose', pick: 0 });
+      break;
+    case 'makeMeLaugh':
+      if (v.step === 'perform' && !v.submitted[pid]) {
+        push({ type: 'submit', text: pid.startsWith('alice') ? 'ALICE_SECRET_PERFORMANCE' : 'BOB_SECRET_PERFORMANCE' });
+      }
+      if (v.step === 'vote' && v.myVote === null) {
+        const other = s.players.find((p) => p.pid !== pid);
+        push({ type: 'vote', vote: other.pid });
+      }
+      break;
+    case 'truthOrChallenge':
+      if (v.step === 'choose' && v.myRole === 'performer') push({ type: 'choose', kind: v.turnIndex === 0 ? 'truth' : 'challenge' });
+      if (v.step === 'respond' && v.myRole === 'performer') push({ type: 'submit', text: 'Simulated answer with style.' });
+      if (v.step === 'judge' && v.myRole === 'judge' && v.myRating === null) push({ type: 'rate', rating: 2 });
+      break;
     case 'storyGoneWrong':
       if (v.step === 'turn' && v.myTurn) push({ type: 'line', text: `A wild line involving ${v.word}.` });
       if (v.step === 'vote' && v.myVote === null) {
@@ -254,7 +280,7 @@ async function scenarioDrivenMatch() {
 
     const guestSettings = await bob.emit('room:settings', { length: 4 });
     assert.equal(guestSettings.ok, false);
-    const hostSettings = await alice.emit('room:settings', { length: 7 });
+    const hostSettings = await alice.emit('room:settings', { length: 6 });
     assert.equal(hostSettings.ok, true);
     ok('only the host can change the match length');
 
@@ -304,8 +330,8 @@ async function scenarioDrivenMatch() {
     ]);
     ok('both clients reached the final results screen');
 
-    assert.equal(fa.history.length, 7, 'expected 7 completed rounds');
-    assert.equal(fb.history.length, 7);
+    assert.equal(fa.history.length, 6, 'expected 6 completed rounds');
+    assert.equal(fb.history.length, 6);
     assertScoresConsistent(fa, 'Alice');
     assertScoresConsistent(fb, 'Bob');
     for (const p of fa.players) {
@@ -313,7 +339,7 @@ async function scenarioDrivenMatch() {
     }
     assert.ok(fa.winnerPids.length >= 1);
     const roundIds = fa.history.map((h) => h.modeId).sort((a, b) => a.localeCompare(b));
-    assert.equal(new Set(roundIds).size, 7, 'all 7 modes must appear once in a full match');
+    assert.equal(new Set(roundIds).size, 6, 'all 6 modes must appear once in a full match');
     ok(`full match finished — scores ${fa.players.map((p) => `${p.name} ${p.score}`).join(' / ')}, all 8 modes played`);
 
     // Expected gains from the deterministic bot strategy:
@@ -367,13 +393,13 @@ async function scenarioIdleTimeouts() {
       alice.waitState((s) => s.phase === 'finished', 90000, 'idle Alice saw final results'),
       bob.waitState((s) => s.phase === 'finished', 90000, 'idle Bob saw final results'),
     ]);
-    assert.equal(fa.history.length, 7, 'idle match should still complete 7 rounds');
+    assert.equal(fa.history.length, 6, 'idle match should still complete 6 rounds');
     assertScoresConsistent(fa, 'idle Alice');
     assertScoresConsistent(fb, 'idle Bob');
     for (const p of fa.players) {
       assert.equal(p.score, fb.players.find((x) => x.pid === p.pid).score, 'both clients agree on final idle scores');
     }
-    ok(`idle match auto-completed all 7 rounds — scores ${fa.players.map((p) => `${p.name} ${p.score}`).join(' / ')}`);
+    ok(`idle match auto-completed all 6 rounds — scores ${fa.players.map((p) => `${p.name} ${p.score}`).join(' / ')}`);
 
     // Finish → lobby round trip.
     const toLobby = await alice.emit('game:lobby');

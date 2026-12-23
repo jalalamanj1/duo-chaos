@@ -54,15 +54,6 @@ export const MODE_META: Record<string, ModeMeta> = {
     accent: ['#9aa8f5', '#87c6e6'],
     glow: 'rgba(154, 168, 245, 0.24)',
   },
-  storyGoneWrong: {
-    id: 'storyGoneWrong',
-    name: 'قصة خرجت عن السيطرة',
-    emoji: '📖',
-    tagline: 'تحفة أدبية كتبها شخصان غير مسؤولين.',
-    description: 'اكتبا قصة معاً سطراً بسطر، مع كلمات إلزامية ومنعطفات مفاجئة.',
-    accent: ['#e7aa7a', '#f0c36a'],
-    glow: 'rgba(231, 170, 122, 0.24)',
-  },
   thisOrThat: {
     id: 'thisOrThat',
     name: 'هذا أو ذاك',
@@ -80,7 +71,6 @@ export const MODE_ORDER = [
   'crazySituations',
   'truthOrChallenge',
   'guessMyMind',
-  'storyGoneWrong',
   'thisOrThat',
 ] as const;
 
