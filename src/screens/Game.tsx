@@ -14,7 +14,6 @@ import { CrazySituations } from '../modes/CrazySituations';
 import { TruthOrChallenge } from '../modes/TruthOrChallenge';
 import { GuessMyMind } from '../modes/GuessMyMind';
 import { StoryGoneWrong } from '../modes/StoryGoneWrong';
-import { ChaosWheel } from '../modes/ChaosWheel';
 import { ThisOrThat } from '../modes/ThisOrThat';
 
 const MODE_VIEWS: Record<string, ComponentType<ModeProps>> = {
@@ -24,7 +23,6 @@ const MODE_VIEWS: Record<string, ComponentType<ModeProps>> = {
   truthOrChallenge: TruthOrChallenge,
   guessMyMind: GuessMyMind,
   storyGoneWrong: StoryGoneWrong,
-  chaosWheel: ChaosWheel,
   thisOrThat: ThisOrThat,
 };
 

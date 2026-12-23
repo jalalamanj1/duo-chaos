@@ -4,7 +4,6 @@ import crazySituations from './crazySituations.js';
 import truthOrChallenge from './truthOrChallenge.js';
 import guessMyMind from './guessMyMind.js';
 import storyGoneWrong from './storyGoneWrong.js';
-import chaosWheel from './chaosWheel.js';
 import thisOrThat from './thisOrThat.js';
 
 export const MODES = {
@@ -14,7 +13,6 @@ export const MODES = {
   truthOrChallenge,
   guessMyMind,
   storyGoneWrong,
-  chaosWheel,
   thisOrThat,
 };
 
@@ -25,6 +23,5 @@ export const MODE_IDS = [
   'truthOrChallenge',
   'guessMyMind',
   'storyGoneWrong',
-  'chaosWheel',
   'thisOrThat',
 ];

@@ -108,7 +108,7 @@ export function createRoom({ pid, name, avatar, socketId }) {
     code,
     phase: 'lobby',
     hostPid: p,
-    settings: { length: 8 },
+    settings: { length: 7 },
     players: [player],
     match: null,
     event: null,
@@ -240,8 +240,8 @@ export function setSettings(code, pid, settings) {
   if (!room || room.phase !== 'lobby') return { error: 'Settings are locked right now.' };
   if (room.hostPid !== pid) return { error: 'فقط المضيف يمكنه تغيير طول المباراة.' };
   const length = Number(settings?.length);
-  if (length === 4 || length === 8) {
-    room.settings.length = length;
+  if (length === 4 || length === 7 || length === 8) {
+    room.settings.length = length === 8 ? 7 : length;
     commit(room);
     return { room };
   }
@@ -277,12 +277,12 @@ export function backToLobby(code, pid) {
 
 function beginMatch(room) {
   clearTimer(room.code);
-  // Test-only knob: DUO_FORCE_MODES="chaosWheel,thisOrThat" pins the round order (unknown ids are ignored).
+  // Test-only knob: DUO_FORCE_MODES="thisOrThat,storyGoneWrong" pins the round order (unknown ids are ignored).
   const forced = (process.env.DUO_FORCE_MODES || '')
     .split(',')
     .map((s) => s.trim())
     .filter((id) => MODE_IDS.includes(id));
-  const length = forced.length ? forced.length : room.settings.length === 4 ? 4 : 8;
+  const length = forced.length ? forced.length : room.settings.length === 4 ? 4 : 7;
   const order = forced.length ? forced : shuffle(MODE_IDS).slice(0, length);
   room.players.forEach((pl) => (pl.score = 0));
   room.phase = 'playing';

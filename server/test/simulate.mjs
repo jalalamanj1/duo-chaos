@@ -166,11 +166,6 @@ function decide(s, pid) {
         if (idx >= 0) push({ type: 'vote', lineIndex: idx });
       }
       break;
-    case 'chaosWheel':
-      if (v.step === 'spin' && v.myRole === 'spinner') push({ type: 'spin' });
-      if (v.step === 'challenge' && v.myRole === 'spinner') push({ type: 'done', text: 'Did the thing!' });
-      if (v.step === 'judge' && v.myRole === 'watcher' && v.myRating === null) push({ type: 'rate', rating: 2 });
-      break;
     default:
       break;
   }
@@ -259,7 +254,7 @@ async function scenarioDrivenMatch() {
 
     const guestSettings = await bob.emit('room:settings', { length: 4 });
     assert.equal(guestSettings.ok, false);
-    const hostSettings = await alice.emit('room:settings', { length: 8 });
+    const hostSettings = await alice.emit('room:settings', { length: 7 });
     assert.equal(hostSettings.ok, true);
     ok('only the host can change the match length');
 
@@ -309,8 +304,8 @@ async function scenarioDrivenMatch() {
     ]);
     ok('both clients reached the final results screen');
 
-    assert.equal(fa.history.length, 8, 'expected 8 completed rounds');
-    assert.equal(fb.history.length, 8);
+    assert.equal(fa.history.length, 7, 'expected 7 completed rounds');
+    assert.equal(fb.history.length, 7);
     assertScoresConsistent(fa, 'Alice');
     assertScoresConsistent(fb, 'Bob');
     for (const p of fa.players) {
@@ -318,7 +313,7 @@ async function scenarioDrivenMatch() {
     }
     assert.ok(fa.winnerPids.length >= 1);
     const roundIds = fa.history.map((h) => h.modeId).sort((a, b) => a.localeCompare(b));
-    assert.equal(new Set(roundIds).size, 8, 'all 8 modes must appear once in a full match');
+    assert.equal(new Set(roundIds).size, 7, 'all 7 modes must appear once in a full match');
     ok(`full match finished — scores ${fa.players.map((p) => `${p.name} ${p.score}`).join(' / ')}, all 8 modes played`);
 
     // Expected gains from the deterministic bot strategy:
@@ -372,13 +367,13 @@ async function scenarioIdleTimeouts() {
       alice.waitState((s) => s.phase === 'finished', 90000, 'idle Alice saw final results'),
       bob.waitState((s) => s.phase === 'finished', 90000, 'idle Bob saw final results'),
     ]);
-    assert.equal(fa.history.length, 8, 'idle match should still complete 8 rounds');
+    assert.equal(fa.history.length, 7, 'idle match should still complete 7 rounds');
     assertScoresConsistent(fa, 'idle Alice');
     assertScoresConsistent(fb, 'idle Bob');
     for (const p of fa.players) {
       assert.equal(p.score, fb.players.find((x) => x.pid === p.pid).score, 'both clients agree on final idle scores');
     }
-    ok(`idle match auto-completed all 8 rounds — scores ${fa.players.map((p) => `${p.name} ${p.score}`).join(' / ')}`);
+    ok(`idle match auto-completed all 7 rounds — scores ${fa.players.map((p) => `${p.name} ${p.score}`).join(' / ')}`);
 
     // Finish → lobby round trip.
     const toLobby = await alice.emit('game:lobby');

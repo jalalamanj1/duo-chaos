@@ -5,6 +5,5 @@ import { truthOrChallenge } from './truthOrChallenge.js';
 import { guessMyMind } from './guessMyMind.js';
 import { thisOrThat } from './thisOrThat.js';
 import { storyGoneWrong } from './storyGoneWrong.js';
-import { chaosWheel } from './chaosWheel.js';
 
-export const CONTENT = { makeMeLaugh, whoKnowsWho, crazySituations, truthOrChallenge, guessMyMind, thisOrThat, storyGoneWrong, chaosWheel };
+export const CONTENT = { makeMeLaugh, whoKnowsWho, crazySituations, truthOrChallenge, guessMyMind, thisOrThat, storyGoneWrong };

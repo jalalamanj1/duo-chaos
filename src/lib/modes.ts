@@ -63,15 +63,6 @@ export const MODE_META: Record<string, ModeMeta> = {
     accent: ['#e7aa7a', '#f0c36a'],
     glow: 'rgba(231, 170, 122, 0.24)',
   },
-  chaosWheel: {
-    id: 'chaosWheel',
-    name: 'عجلة الفوضى',
-    emoji: '🎡',
-    tagline: 'أدر العجلة. تقبّل مصيرك.',
-    description: 'العجلة تختار التحدي، وأنت تنفّذه، وصديقك يقيّم النتيجة.',
-    accent: ['#f0c36a', '#de9a86'],
-    glow: 'rgba(240, 195, 106, 0.24)',
-  },
   thisOrThat: {
     id: 'thisOrThat',
     name: 'هذا أو ذاك',
@@ -90,7 +81,6 @@ export const MODE_ORDER = [
   'truthOrChallenge',
   'guessMyMind',
   'storyGoneWrong',
-  'chaosWheel',
   'thisOrThat',
 ] as const;
 
