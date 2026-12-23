@@ -3,7 +3,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { emitAck } from '../lib/socket';
 import { cn } from '../lib/utils';
 import type { RoomState } from '../types';
-import { Avatar, Backdrop, Btn, Card, Chip, EmptySeat, ErrorNote, SectionLabel } from '../components/ui';
+import { Avatar, Backdrop, Btn, Card, EmptySeat, ErrorNote, SectionLabel } from '../components/ui';
 
 interface LobbyProps {
   state: RoomState;
@@ -94,7 +94,6 @@ export function Lobby({ state, connected, onLeave }: LobbyProps) {
 
         <div className="flex items-center justify-between py-4">
           <button type="button" onClick={leave} className="rounded-xl px-2 py-1 text-sm font-semibold text-stone-800/55 transition hover:text-stone-800">خروج</button>
-          <Chip tone="good">مباشر</Chip>
         </div>
 
 

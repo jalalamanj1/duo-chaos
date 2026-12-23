@@ -21,7 +21,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
   const [name, setName] = useState(profile.name);
   const [avatar, setAvatar] = useState(profile.avatar);
   const [code, setCode] = useState('');
-  const [joinOpen, setJoinOpen] = useState(false);
+  const [screen, setScreen] = useState<'home' | 'join'>('home');
   const [busy, setBusy] = useState<'create' | 'join' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showSplash, setShowSplash] = useState(() => {
@@ -44,7 +44,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
   useEffect(() => {
     if (inviteCode) {
       setCode(inviteCode);
-      setJoinOpen(false);
+      setScreen('join');
     }
   }, [inviteCode]);
 
@@ -59,7 +59,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
   }
 
   function validate(): string | null {
-    if (!name.trim()) return 'اكتب اسماً مستعاراً أولاً — سيظهر في اللعبة.';
+    if (!name.trim()) return 'اكتب اسمك المستعار أولاً - هذا أهم شيء.';
     return null;
   }
 
@@ -85,7 +85,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
     if (err) setError(err);
   }
 
-    if (showSplash) {
+  if (showSplash) {
     return (
       <div className="relative min-h-dvh overflow-hidden bg-[#fffaf5] text-stone-800">
         <Backdrop colors={['#ff7a59', '#6c8dff']} />
@@ -111,8 +111,64 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
     );
   }
 
+  if (screen === 'join') {
+    return (
+      <div className="relative min-h-dvh overflow-hidden bg-[#fffaf5] text-stone-800">
+        <Backdrop colors={['#ff7a59', '#6c8dff']} />
+        <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pt-safe pb-safe">
+          {!connected && (
+            <div className="animate-slide-in fixed inset-x-0 top-0 z-50 bg-amber-200 px-4 py-2 text-center text-xs font-bold text-amber-950">
+              جارٍ الاتصال بالخادم...
+            </div>
+          )}
+
+          <div className="pt-5">
+            <button
+              type="button"
+              onClick={() => { setScreen('home'); setError(null); if (inviteCode) { onDismissInvite(); setCode(''); } }}
+              className="rounded-xl px-2 py-1 text-sm font-semibold text-stone-500 transition hover:text-stone-800"
+            >
+              رجوع
+            </button>
+          </div>
+
+          <main className="flex flex-1 flex-col justify-center pb-10">
+            <Card className="space-y-4">
+              <div className="text-center">
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-stone-400">الانضمام</p>
+                <h2 className="mt-2 font-display text-2xl font-extrabold text-stone-800">أدخل رمز الغرفة</h2>
+                <p className="mt-2 text-sm text-stone-500">اكتب الرمز المكوّن من 4 أحرف ثم اضغط دخول.</p>
+              </div>
+
+              <div>
+                <SectionLabel>رمز الغرفة</SectionLabel>
+                <input
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))}
+                  placeholder="ABCD"
+                  maxLength={4}
+                  dir="ltr"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-4 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#ff7a59]/60"
+                />
+              </div>
+
+              <ErrorNote>{error}</ErrorNote>
+
+              <Btn variant="primary" size="lg" className="w-full" onClick={handleJoin} loading={busy === 'join'} disabled={busy !== null || code.trim().length !== 4}>
+                {busy === 'join' ? 'جارٍ الانضمام...' : 'دخول الغرفة'}
+              </Btn>
+            </Card>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-[#f6f3ee] text-stone-800">
+    <div className="relative min-h-dvh overflow-hidden bg-[#fffaf5] text-stone-800">
       <Backdrop colors={['#ff7a59', '#6c8dff']} />
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-5 pt-safe pb-safe">
         {!connected && (
@@ -136,7 +192,7 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
               <SectionLabel>اختر الأفاتار</SectionLabel>
               <span className="text-xs text-stone-800/35">اضغط للاختيار</span>
             </div>
-                        <div className="mt-2 grid grid-cols-4 gap-2.5">
+            <div className="mt-2 grid grid-cols-4 gap-2.5">
               {AVATARS.map((a) => {
                 const selected = a === avatar;
                 return (
@@ -161,61 +217,16 @@ export function Home({ connected, inviteCode, notice, profile, onProfileChange, 
           </section>
 
           <section className="space-y-3">
-            {inviteCode && !joinOpen && (
-              <Card className="space-y-3 border-[#ff7a59]/30 bg-[#ff7a59]/[0.08]">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-display text-lg font-extrabold">لديك دعوة للانضمام</p>
-                    <p className="mt-0.5 text-sm text-stone-800/60">صديقك جهّز لك مقعداً في الغرفة.</p>
-                  </div>
-                  <span className="rounded-xl bg-black/[0.04] px-3 py-1.5 font-display text-lg font-extrabold tracking-[0.2em]" dir="ltr">{inviteCode}</span>
-                </div>
-                <Btn variant="primary" size="lg" className="w-full" onClick={handleJoin} loading={busy === 'join'} disabled={busy !== null}>
-                  {busy === 'join' ? 'جارٍ الانضمام...' : `انضم إلى الغرفة ${code || ''}`}
-                </Btn>
-                <button type="button" className="w-full text-center text-xs font-semibold text-stone-800/45 underline decoration-stone-300 underline-offset-4" onClick={() => { onDismissInvite(); setCode(''); setError(null); }}>
-                  ابدأ غرفة خاصة بي بدلاً من ذلك
-                </button>
-              </Card>
-            )}
-
-            {(!inviteCode || joinOpen) && (
-              <>
-                <Btn variant="primary" size="lg" className="w-full" onClick={handleCreate} loading={busy === 'create'} disabled={busy !== null}>
-                  {busy === 'create' ? 'جارٍ إنشاء الغرفة...' : 'إنشاء غرفة خاصة 🎪'}
-                </Btn>
-                <Btn variant="soft" size="lg" className="w-full" onClick={() => { setJoinOpen(true); setError(null); }} disabled={busy !== null}>
-                  لدي رمز غرفة
-                </Btn>
-              </>
-            )}
-
-            {joinOpen && !inviteCode && (
-              <Card className="animate-rise space-y-3">
-                <div>
-                  <SectionLabel>رمز الغرفة</SectionLabel>
-                  <input
-                    value={code}
-                    onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))}
-                    placeholder="ABCD"
-                    maxLength={4}
-                    dir="ltr"
-                    autoCapitalize="characters"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    className="mt-2 w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] px-4 py-3.5 text-center font-display text-2xl font-extrabold tracking-[0.35em] text-stone-800 outline-none placeholder:text-stone-400 focus:border-[#ff7a59]/60"
-                  />
-                </div>
-                <Btn variant="primary" size="md" className="w-full" onClick={handleJoin} loading={busy === 'join'} disabled={busy !== null || code.trim().length !== 4}>
-                  {busy === 'join' ? 'جارٍ الانضمام...' : 'انضم الآن'}
-                </Btn>
-              </Card>
-            )}
+            <Btn variant="primary" size="lg" className="w-full" onClick={handleCreate} loading={busy === 'create'} disabled={busy !== null}>
+              {busy === 'create' ? 'جارٍ تجهيز الغرفة...' : 'إنشاء غرفة خاصة 🎪'}
+            </Btn>
+            <Btn variant="soft" size="lg" className="w-full" onClick={() => { setScreen('join'); setError(null); }} disabled={busy !== null}>
+              لدي رمز غرفة
+            </Btn>
 
             <ErrorNote>{error}</ErrorNote>
-            {!connected && <p className="text-center text-xs text-stone-800/40">نحاول الاتصال بالخادم… إذا استمر الأمر تأكد أن الخادم يعمل.</p>}
+            {!connected && <p className="text-center text-xs text-stone-800/40">نحاول الاتصال بالخادم. إذا تأخر الأمر قليلاً قد يكون السيرفر يفيق.</p>}
           </section>
-
 
         </main>
 
